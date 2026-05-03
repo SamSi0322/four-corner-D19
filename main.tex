@@ -1,0 +1,1050 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{microtype}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\la}{\lambda}
+\newcommand{\Bcore}{B_{\mathrm{core}}}
+\newcommand{\Ccore}{C_{\mathrm{core}}}
+\DeclareMathOperator{\val}{v}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black,
+  pdftitle={Mixed parity for the four-corner rational distance problem},
+  pdfauthor={Yuan Si}
+}
+
+\title[Mixed parity for the four-corner problem]{%
+Mixed Parity and an Algebraic-Family Exclusion\\
+for the Four-Corner Rational Distance Problem}
+
+\author{Yuan Si}
+\thanks{University of Waterloo, Waterloo, Ontario, Canada. Email: \href{mailto:y3si@uwaterloo.ca}{\texttt{y3si@uwaterloo.ca}}. ORCID: \href{https://orcid.org/0009-0005-1233-6972}{0009-0005-1233-6972}.}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+For the unit square with vertices $A=(0,0)$, $B=(1,0)$, $C=(0,1)$, $D=(1,1)$, let $\mathcal{S}$ denote the set of points $(x, y) \in \QQ^2 \cap (0, 1)^2$ at simultaneously rational distance from all four vertices. Whether $\mathcal{S}$ is empty is open (Guy~\cite{Guy1994}, Problem~D19). We prove the following unconditional necessary conditions on any $(x, y) \in \mathcal{S}$:
+\begin{enumerate}[label=(U\arabic*),nosep]
+\item the lowest-terms numerators $a$ of $\la$ and $c$ of $t$ have opposite parities, where $(\la, t)$ is any pair of Pell-type conic parameters attached to $(x, y)$;
+\item $t \notin \bigl\{\la - 2,\ -\la,\ -(\la-2)/(\la-1),\ -\la/(\la-1)\bigr\}$;
+\item at least one of $x - y$ or $x + y - 1$ has lowest-terms denominator divisible by $12$.
+\end{enumerate}
+The first two conditions come from $2$-adic valuation arguments on a bi-homogeneous polynomial identity together with an algebraic-family computation. The third is a corollary of an exact $2$-adic and $3$-adic local classification of the simultaneous squareclass system on the auxiliary polynomials $\Bcore(\la, t), \Ccore(\la, t)$.
+
+We further reformulate the residual obstruction as a $4$-tuple of rational Pythagorean slopes $\alpha_i$ in $S = \{\alpha \in \QQ_{>0} : 1 + \alpha^2 \in \QQ^{\times 2}\}$ satisfying $\alpha_1 \alpha_2 = \alpha_3 \alpha_4 = \alpha_1 + \alpha_3 - 1$, equivalently four rational $X$-coordinates on the negative Pell conic $X^2 + 1 = 2 Y^2$ stable under an explicit chord involution $\tau$ with $\tau^2 = 1$. The fixed locus of $\tau$ is excluded by Fermat's right-triangle theorem; the residual non-fixed locus is naturally encoded, for each fixed $X_0$, by an intersection of three quadrics in $\mathbb{P}^4$, generically of arithmetic genus five. This recovers the entry of Love's Table~1~\cite{Love2025} marked \emph{Unknown}. We do not claim $\mathcal{S} = \varnothing$.
+
+All polynomial identities used in the proofs of the elementary reductions are machine-verified by short SymPy scripts archived alongside the paper.
+\end{abstract}
+
+\maketitle
+
+% ================================================================
+\section{Introduction}\label{sec:intro}
+% ================================================================
+
+For the unit square with vertices $A=(0,0)$, $B=(1,0)$, $C=(0,1)$, $D=(1,1)$, define
+\begin{equation}\label{eq:S}
+\mathcal{S} := \bigl\{(x,y)\in\QQ^2\cap(0,1)^2 : PA,\,PB,\,PC,\,PD\in\QQ\bigr\}.
+\end{equation}
+The question whether $\mathcal{S} = \varnothing$ is open. It appears as Problem~D19 in Guy's \emph{Unsolved Problems in Number Theory}~\cite{Guy1994}, attributed to Pillai. Partial results in the literature include Berry's analysis of the four-distance problem on the unit square~\cite{Berry1990}, the density results of Bremner--Ulas for rational distances from vertex sets of various geometric objects~\cite{BremnerUlas2016}, McCloskey's congruence condition for the four-distance problem~\cite{McCloskey2020}, the special-case studies of Yang Ji~\cite{YangJi2021} and Ieno~\cite{Ieno2021}, and the recent paper of Corvaja--Turchet--Zannier on rational distances from given rational points in the plane~\cite{CTZ2025}.
+
+In this paper we obtain unconditional necessary conditions on any $(x, y) \in \mathcal{S}$, expressed in terms of two parameters $\la, t \in \QQ$ that arise from Pell-type parametrizations of two conic conditions on the self-incidence coordinates of $(x, y)$. The two key polynomials
+\begin{align}
+\Bcore(\la, t) &:= (\la-1)^2(t^2-2)^2 + (t+1)^2(\la^2-2)^2,\label{eq:Bcore}\\
+\Ccore(\la, t) &:= \la^2(\la-2)^2(t^2-2)^2 + t^2(t+2)^2(\la^2-2)^2\label{eq:Ccore}
+\end{align}
+encode the rationality conditions on the two non-diagonal distances $PB$ and $PC$. The reduction to these polynomials (Theorem~\ref{thm:reduction}) is a chain of three machine-verified polynomial identities, recorded in \S\ref{sec:reduction}.
+
+\subsection*{Main results}
+
+The principal arithmetic theorems are:
+\begin{itemize}[nosep]
+\item \emph{Reduction} (Theorem~\ref{thm:reduction}): any $(x, y) \in \mathcal{S}$ yields rational $(\la, t)$ with $\Bcore(\la, t)$ and $\Ccore(\la, t)$ both rational squares, $\la \notin \{0, 1, 2\}$, and the open-locus inequalities $E_1(\la, t) \cdot E_2(\la, t) \neq 0$ all automatically satisfied.
+\item \emph{Both-odd exclusion} (Theorem~\ref{thm:both-odd}): $\Ccore(\la, t) \notin \QQ^{\times 2}$ when $a$ and $c$ are both odd.
+\item \emph{Both-even exclusion} (Theorem~\ref{thm:both-even}): $\Bcore(\la, t) \notin \QQ^{\times 2}$ when $a$ and $c$ are both even.
+\item \emph{Algebraic-family exclusion} (Theorem~\ref{thm:family-exclusion}): $\Bcore(\la, t) \notin \QQ^{\times 2}$ when $t \in \{\la - 2, -\la, -(\la-2)/(\la-1), -\la/(\la-1)\}$.
+\item \emph{Exact local-$p$-adic criteria} (Propositions~\ref{prop:two-adic-iff}, \ref{prop:three-adic-iff}): both $\Bcore$ and $\Ccore$ are $2$-adic squares iff $a$ and $c$ have opposite parities; both are $3$-adic squares iff $E_1^h(a,b,c,d)\, E_2^h(a,b,c,d) \equiv 0 \pmod 3$.
+\item \emph{Diagonal denominator obstruction} (Theorem~\ref{thm:denom12}): combining the $p$-adic criteria, $x - y$ or $x + y - 1$ has lowest-terms denominator divisible by $12$ for every $(x, y) \in \mathcal{S}$.
+\item \emph{Möbius / $S$-slope normal form} (\S\ref{sec:s-slope}, Theorem~\ref{thm:S-slope}): the residual squareclass system is equivalent to the existence of $\alpha_i \in S$, $0 < \alpha_1, \alpha_4 < 1$, with $\alpha_1 \alpha_2 = \alpha_3 \alpha_4 = \alpha_1 + \alpha_3 - 1$, recovering Love's \emph{square four-distance} entry~\cite{Love2025}.
+\item \emph{Split-support and Fermat exclusion} (Theorems~\ref{thm:split-support}, \ref{thm:delta-1}): the gap variable $\Delta$ has support contained in primes $p \equiv 1, 7 \pmod 8$, and the self-dual fiber $\Delta = 1$ is excluded by Fermat's right-triangle theorem.
+\item \emph{Pell-chord normal form} (\S\ref{sec:pell-chord}, Theorems~\ref{thm:pell-chord}, \ref{thm:tau-involution}, \ref{thm:fixed-locus}): the residual problem is equivalent to the absence of non-fixed $2$-cycles of an explicit Pell-chord involution $\tau$ on $\mathcal{P}^2$, where $\mathcal{P}$ is the $X$-coordinate set of $X^2 + 1 = 2 Y^2$ over $\QQ$.
+\end{itemize}
+Combined, the parity and family obstructions give the unconditional Theorem~\ref{thm:main} below; the local $p$-adic, split-support, and Pell-chord results compress the residual squareclass system to the \emph{non-fixed Pell-chord genus-five obstruction} (\S\ref{sec:pell-chord}). We do not claim $\mathcal{S} = \varnothing$.
+
+\subsection*{The open-locus condition is automatic}
+
+The exclusion theorems use the open locus condition $E_1 \cdot E_2 \neq 0$, where
+\begin{equation}\label{eq:E1E2}
+E_1(\la, t) := \la t + 2, \qquad E_2(\la, t) := (\la - 2) t + 2(\la - 1).
+\end{equation}
+A polynomial identity (Lemma~\ref{lem:wpsigma-E1E2}) gives
+\begin{equation}\label{eq:wpsigma-intro}
+w(\la) + \sigma(t) = \frac{2 E_1(\la, t) E_2(\la, t)}{(\la^2 - 2)(t^2 - 2)}.
+\end{equation}
+For any $(x, y) \in \mathcal{S}$, $w + \sigma = 2/(x - y) \neq 0$ (since $x \neq y$). Together with $\la^2 - 2 \neq 0 \neq t^2 - 2$ (automatic for rational $\la, t$), this forces $E_1 \cdot E_2 \neq 0$. The open locus condition is therefore not an extra hypothesis but a consequence of $(x, y) \in \mathcal{S}$.
+
+\subsection*{Verification}
+
+All polynomial identities used in the proofs are machine-verified by SymPy scripts in the accompanying \texttt{code/} folder, also deposited on Zenodo~\cite{ZenodoCode}:
+\begin{itemize}[nosep]
+\item \emph{verify\_identities} (Lemma~\ref{lem:dist-ws}, distance formulas in self-incidence coordinates),
+\item \emph{verify\_groebner} (auto-square structure of conditions (A), (D); arithmetic non-eliminability of (B), (C)),
+\item \emph{verify\_reduction\_rigorous} (Theorem~\ref{thm:reduction-identities}, the two squareclass identities; Lemma~\ref{lem:wpsigma-E1E2}, the $w + \sigma$ identity; symbolic Möbius-involution invariance for both $\Bcore$ and $\Ccore$ under both involutions; numerical sanity at $(\la, t) = (5, 7)$),
+\item \emph{verify\_parity\_family} (Lemma~\ref{lem:NCNB}, the $N_C - 4 N_B$ factorization; Proposition~\ref{prop:Bcore-values}, the four explicit $\Bcore$ values at the algebraic-family $t$-values).
+\end{itemize}
+
+% ================================================================
+\section{Self-incidence coordinates}\label{sec:setup}
+% ================================================================
+
+For $(x, y) \in (0, 1)^2$ with $x \neq y$, the four distances are
+\begin{align*}
+PA &= \sqrt{x^2 + y^2}, & PB &= \sqrt{(1-x)^2 + y^2},\\
+PC &= \sqrt{x^2 + (1-y)^2}, & PD &= \sqrt{(1-x)^2 + (1-y)^2}.
+\end{align*}
+By the dihedral symmetry of the unit square, we may restrict to the chamber $0 < y < x < 1$ without loss of generality. (The diagonal locus $x = y$ is excluded automatically: if $0 < x = y < 1$ then $PA = \sqrt 2 \cdot x$, which is irrational for $x \in \QQ \setminus \{0\}$.) From now on, $0 < y < x < 1$.
+
+\begin{definition}[Self-incidence coordinates]\label{def:wsigma}
+For $0 < y < x < 1$, define
+\begin{equation}\label{eq:wsigma}
+w := \frac{x + y}{x - y}, \qquad \sigma := \frac{2 - x - y}{x - y}.
+\end{equation}
+The inverse map is $x = (w + 1)/(w + \sigma)$ and $y = (w - 1)/(w + \sigma)$, and one has $w + \sigma = 2/(x - y) > 0$.
+\end{definition}
+
+\begin{lemma}[Interior chamber correspondence]\label{lem:interior}
+The map $(x, y) \mapsto (w, \sigma)$ is a bijection between the chamber $\{(x, y) \in \mathbb{R}^2 : 0 < y < x < 1\}$ and the open region $\{(w, \sigma) \in \mathbb{R}^2 : w > 1,\ \sigma > 1\}$.
+\end{lemma}
+
+\begin{proof}
+With $w + \sigma > 0$, the inequalities $0 < y$, $y < x$, and $x < 1$ rewrite as $w > 1$, $w + 1 > w - 1$ (trivially true), and $w + 1 < w + \sigma$, i.e.\ $\sigma > 1$. Conversely, $w > 1$ and $\sigma > 1$ imply $w + \sigma > 0$, $y = (w-1)/(w+\sigma) > 0$, $x - y = 2/(w+\sigma) > 0$ so $x > y$, and $1 - x = (\sigma - 1)/(w + \sigma) > 0$.
+\end{proof}
+
+\begin{lemma}[Distance formulas]\label{lem:dist-ws}
+In the coordinates of Definition~\ref{def:wsigma},
+\begin{align*}
+PA^2 &= \frac{2(w^2 + 1)}{(w + \sigma)^2}, &
+PB^2 &= \frac{(w - 1)^2 + (\sigma - 1)^2}{(w + \sigma)^2},\\
+PC^2 &= \frac{(w + 1)^2 + (\sigma + 1)^2}{(w + \sigma)^2}, &
+PD^2 &= \frac{2(\sigma^2 + 1)}{(w + \sigma)^2}.
+\end{align*}
+Consequently, for $(x, y) \in \QQ^2$ with $0 < y < x < 1$, all four distances $PA, PB, PC, PD \in \QQ$ if and only if the four expressions
+\begin{equation}\label{eq:four-conditions}
+\textup{(A)}\ 2(w^2 + 1), \quad \textup{(B)}\ (w-1)^2 + (\sigma-1)^2, \quad \textup{(C)}\ (w+1)^2 + (\sigma+1)^2, \quad \textup{(D)}\ 2(\sigma^2 + 1)
+\end{equation}
+are all in $\QQ^{\times 2}$.
+\end{lemma}
+
+\begin{proof}
+The distance formulas are direct algebraic identities, machine-verified in the \emph{verify\_identities} script of~\cite{ZenodoCode}. Given the formulas, the equivalence is immediate: each distance is rational iff its square is a rational square (since the distances are positive reals); each squared distance is the ratio of one expression in \eqref{eq:four-conditions} to $(w + \sigma)^2$, the latter being the square of a rational; hence the squareclass of the numerator is what matters.
+\end{proof}
+
+% ================================================================
+\section{Pell parametrization and the polynomial reduction}\label{sec:reduction}
+% ================================================================
+
+Conditions (A) and (D) of \eqref{eq:four-conditions} each define a smooth conic in the variables $(w, \rho_w)$ and $(\sigma, \rho_\sigma)$ respectively (where $\rho_w^2 = 2(w^2 + 1)$ and similarly for $\rho_\sigma$). Each conic carries an obvious rational point and is therefore birational to $\mathbb{P}^1$ over $\QQ$.
+
+\begin{definition}[Pell parametrization]\label{def:pell}
+For $\la \in \QQ$ with $\la^2 \neq 2$ define
+\begin{equation}\label{eq:wlam}
+w(\la) := \frac{\la^2 - 4\la + 2}{\la^2 - 2}, \qquad \rho_w(\la) := \frac{2(\la^2 - 2\la + 2)}{\la^2 - 2}.
+\end{equation}
+For $t \in \QQ$ with $t^2 \neq 2$ define
+\begin{equation}\label{eq:sigmat}
+\sigma(t) := \frac{t^2 + 4t + 2}{t^2 - 2}, \qquad \rho_\sigma(t) := \frac{2(t^2 + 2t + 2)}{t^2 - 2}.
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Pell parametrization is on the conic]\label{lem:pell-on-conic}
+For all $\la, t \in \QQ$ with $\la^2 \neq 2 \neq t^2$,
+\begin{equation*}
+\rho_w(\la)^2 = 2(1 + w(\la)^2), \qquad \rho_\sigma(t)^2 = 2(1 + \sigma(t)^2).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Direct expansion. Verified in the \emph{verify\_groebner} and \emph{verify\_reduction\_rigorous} scripts of~\cite{ZenodoCode}.
+\end{proof}
+
+\begin{lemma}[Surjectivity onto rational points]\label{lem:pell-surj}
+The map $\la \mapsto (w(\la), \rho_w(\la))$ extends to a bijection
+$$\mathbb{P}^1(\QQ) = \QQ \cup \{\infty\} \;\longrightarrow\; \bigl\{ (w_0, \rho_0) \in \QQ^2 : \rho_0^2 = 2(1 + w_0^2)\bigr\}$$
+under which $\la = \infty$ corresponds to $(1, 2)$ and $\la = 1$ corresponds to $(1, -2)$. For any rational $(w_0, \rho_0)$ on the conic with $w_0 \neq 1$, the unique preimage is
+\begin{equation}\label{eq:lambda-inverse}
+\la = -\,\frac{\rho_0 + 2}{w_0 - 1}.
+\end{equation}
+The analogous statement holds for $(\sigma, t)$: $t = \infty$ corresponds to $(1, 2)$, $t = -1$ corresponds to $(1, -2)$, and for $\sigma_0 \neq 1$ the inverse is $t = (\rho_{\sigma,0} + 2)/(\sigma_0 - 1)$.
+\end{lemma}
+
+\begin{proof}
+The parametrization $w(\la)$ is the second-intersection of the conic with the line through the base point $(1, -2)$ of slope $-\la$, namely $\rho = -2 - \la(w - 1)$. Substituting into $\rho^2 = 2(1 + w^2)$:
+$$\bigl(-2 - \la(w - 1)\bigr)^2 - 2(1 + w^2) = (w - 1)\bigl[\la^2 (w - 1) + 4\la - 2(w + 1)\bigr] = 0,$$
+so the second intersection ($w \neq 1$) satisfies $w = (\la^2 - 4\la + 2)/(\la^2 - 2)$, recovering \eqref{eq:wlam}. The corresponding $\rho$ is $\rho = -2 - \la(w - 1) = 2(\la^2 - 2\la + 2)/(\la^2 - 2) = \rho_w(\la)$.
+
+Inversely, given a rational conic point $(w_0, \rho_0) \neq (1, -2)$, the line through $(1, -2)$ and $(w_0, \rho_0)$ has slope $(\rho_0 - (-2))/(w_0 - 1) = (\rho_0 + 2)/(w_0 - 1)$; setting $-\la$ equal to this slope gives \eqref{eq:lambda-inverse}. The base point itself $(1, -2)$ is reached at the tangent slope, $\la = 1$ (direct: $w(1) = (1 - 4 + 2)/(1 - 2) = 1$ and $\rho_w(1) = 2(1 - 2 + 2)/(1 - 2) = -2$). The remaining point $(1, 2)$ corresponds to the vertical line through $(1, -2)$ and is reached as $\la \to \infty$.
+
+The argument for the $(\sigma, t)$ parametrization is identical with the same base point $(1, -2)$ and line of slope $+t$, namely $\rho = -2 + t(\sigma - 1)$.
+\end{proof}
+
+\begin{remark}[Two-fold ambiguity]\label{rem:involution}
+The map $\la \mapsto w(\la)$, viewed as a map $\mathbb{P}^1(\QQ) \to \QQ \cup \{\infty\}$, is two-to-one onto the rational $w$-coordinates of the conic, equivalently onto those $w_0 \in \QQ$ for which $2(1 + w_0^2) \in \QQ^{\times 2}$. For $w_0 = 1$, the two preimages are $\la = 1$ and $\la = \infty$, corresponding to the conic points $(1, -2)$ and $(1, 2)$ respectively. For all other $w_0 \neq 1$, the two preimages are related by the Möbius involution $\la' = (\la - 2)/(\la - 1)$, obtained from the two roots of the quadratic $\la^2 (w - 1) + 4\la - 2(w + 1) = 0$ (with the convention $1 \leftrightarrow \infty$ for $w_0 = 1$). Analogously, the map $t \mapsto \sigma(t)$ is two-to-one with involution $t' = -(t + 2)/(t + 1)$. The squareclass conditions of \S\ref{sec:reduction-thm} are invariant under \emph{both} involutions: explicit symbolic verification in the \emph{verify\_reduction\_rigorous} script of~\cite{ZenodoCode}, Pillar~7, gives
+\begin{align*}
+\frac{\Bcore(\la', t)}{\Bcore(\la, t)} = \frac{\Ccore(\la', t)}{\Ccore(\la, t)} &= (\la - 1)^{-4},\\
+\frac{\Bcore(\la, t')}{\Bcore(\la, t)} = \frac{\Ccore(\la, t')}{\Ccore(\la, t)} &= (t + 1)^{-4},
+\end{align*}
+each a perfect 4th power, hence a square in $\QQ(\la, t)^{\times 2}$.
+\end{remark}
+
+\subsection{The two squareclass identities}\label{sec:reduction-thm}
+
+\begin{theorem}[Squareclass identities]\label{thm:reduction-identities}
+For all $\la, t \in \QQ$ with $\la^2 \neq 2 \neq t^2$, the following polynomial identities hold in $\QQ(\la, t)$:
+\begin{align}
+(w(\la) - 1)^2 + (\sigma(t) - 1)^2 &= \frac{16 \cdot \Bcore(\la, t)}{(\la^2 - 2)^2 (t^2 - 2)^2}, \label{eq:B-id}\\
+(w(\la) + 1)^2 + (\sigma(t) + 1)^2 &= \frac{4 \cdot \Ccore(\la, t)}{(\la^2 - 2)^2 (t^2 - 2)^2}. \label{eq:C-id}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Substitute \eqref{eq:wlam} and \eqref{eq:sigmat} into the left-hand sides, clear denominators, and expand. For \eqref{eq:B-id}: the common denominator on the LHS is $(\la^2 - 2)^2 (t^2 - 2)^2$, and the resulting numerator equals $16\, \Bcore(\la, t)$ by direct polynomial expansion. Symbolic verification: \cite{ZenodoCode}, \emph{verify\_reduction\_rigorous}, Pillar~3 (\texttt{16 * B\_core == numerator: True}). The identity \eqref{eq:C-id} is verified analogously (Pillar~4: \texttt{4 * C\_core == numerator: True}).
+\end{proof}
+
+\begin{corollary}[Squareclass equivalence]\label{cor:squareclass}
+For $\la, t \in \QQ$ with $\la^2 \neq 2 \neq t^2$:
+\begin{align*}
+(w(\la) - 1)^2 + (\sigma(t) - 1)^2 \in \QQ^{\times 2} \ &\Longleftrightarrow\ \Bcore(\la, t) \in \QQ^{\times 2},\\
+(w(\la) + 1)^2 + (\sigma(t) + 1)^2 \in \QQ^{\times 2} \ &\Longleftrightarrow\ \Ccore(\la, t) \in \QQ^{\times 2}.
+\end{align*}
+\end{corollary}
+
+\begin{proof}
+From \eqref{eq:B-id}, the LHS is $16/[(\la^2-2)(t^2-2)]^2$ times $\Bcore$. The factor $16 = 4^2$ is in $\QQ^{\times 2}$, and $(\la^2 - 2)(t^2 - 2) \in \QQ^\times$ has square $[(\la^2-2)(t^2-2)]^2 \in \QQ^{\times 2}$. Multiplication by an element of $\QQ^{\times 2}$ preserves the squareclass. The argument for \eqref{eq:C-id} is identical with the factor $4 = 2^2$.
+\end{proof}
+
+\subsection{The \texorpdfstring{$w + \sigma$}{w + sigma} identity and the open locus}\label{sec:wpsigma}
+
+\begin{lemma}[$w + \sigma$ identity]\label{lem:wpsigma-E1E2}
+For all $\la, t \in \QQ$ with $\la^2 \neq 2 \neq t^2$, the polynomial identity
+\begin{equation}\label{eq:wpsigma-E1E2}
+w(\la) + \sigma(t) = \frac{2\, E_1(\la, t)\, E_2(\la, t)}{(\la^2 - 2)(t^2 - 2)}
+\end{equation}
+holds in $\QQ(\la, t)$, where $E_1(\la, t) = \la t + 2$ and $E_2(\la, t) = (\la - 2) t + 2(\la - 1)$.
+\end{lemma}
+
+\begin{proof}
+Combine \eqref{eq:wlam} and \eqref{eq:sigmat}, clear denominators, and expand:
+\begin{align*}
+&(\la^2 - 4\la + 2)(t^2 - 2) + (t^2 + 4t + 2)(\la^2 - 2)\\
+&\qquad= 2\la^2 t^2 - 4\la t^2 + 4\la^2 t + 8\la - 8 t - 8 = 2 (\la t + 2)\bigl((\la - 2) t + 2 (\la - 1)\bigr).
+\end{align*}
+Symbolic verification: \cite{ZenodoCode}, \emph{verify\_reduction\_rigorous}, Pillar~8.
+\end{proof}
+
+\subsection{The reduction theorem}
+
+\begin{theorem}[Reduction]\label{thm:reduction}
+Let $(x, y) \in \mathcal{S}$, and let $(\tilde x, \tilde y)$ be the chamber representative obtained from $(x, y)$ by applying a dihedral symmetry of the unit square so that $0 < \tilde y < \tilde x < 1$ (such a representative exists for every $(x, y) \in \mathcal{S}$ since the dihedral group acts on $\mathcal{S}$). Set $w := (\tilde x + \tilde y)/(\tilde x - \tilde y)$ and $\sigma := (2 - \tilde x - \tilde y)/(\tilde x - \tilde y)$. Then there exists at least one pair of rational parameters $(\la, t) \in \QQ^2$ such that
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+\item $\la \notin \{0, 1, 2\}$ and $\la^2 \neq 2$;
+\item $t^2 \neq 2$;
+\item $w(\la) = w$ and $\sigma(t) = \sigma$;
+\item $\Bcore(\la, t) \in \QQ^{\times 2}$ and $\Ccore(\la, t) \in \QQ^{\times 2}$;
+\item $E_1(\la, t)\, E_2(\la, t) \neq 0$ \textup{(}automatically, not as an extra hypothesis\textup{)}.
+\end{enumerate}
+Moreover, if $(\la, t)$ is one such pair, then so is each of $(\la', t)$, $(\la, t')$, $(\la', t')$, where $\la' = (\la - 2)/(\la - 1)$ and $t' = -(t + 2)/(t + 1)$ are the Möbius involutions of Remark~\ref{rem:involution}; the conclusions \textup{(1)--(5)} hold for every member of this orbit.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:interior}, $w > 1$ and $\sigma > 1$ at the chamber representative. By Lemma~\ref{lem:dist-ws}, conditions (A), (B), (C), (D) of \eqref{eq:four-conditions} all hold in $\QQ^{\times 2}$ at $(w, \sigma)$.
+
+\emph{Step 1 (Pell parametrization for $w$)}: Since $2(1 + w^2) \in \QQ^{\times 2}$, there exists $\rho_w \in \QQ$ with $\rho_w^2 = 2(1 + w^2)$, so $(w, \rho_w)$ is a rational point on the conic. Since $w > 1$ in particular $w \neq 1$, so by Lemma~\ref{lem:pell-surj} the formula \eqref{eq:lambda-inverse} yields a unique $\la \in \QQ$ with $w(\la) = w$.
+
+\emph{Step 2 (Pell parametrization for $\sigma$)}: Analogously, since $\sigma > 1 \neq 1$ and $2(1 + \sigma^2) \in \QQ^{\times 2}$, there exists $t \in \QQ$ with $\sigma(t) = \sigma$.
+
+\emph{Step 3 (verify $\la \notin \{0, 1, 2\}$)}: Direct evaluation: $w(0) = -1$, $w(1) = 1$, $w(2) = -1$. Since $w > 1$, none of these match, so $\la \notin \{0, 1, 2\}$.
+
+\emph{Step 4 (squareclass equivalence)}: By Corollary~\ref{cor:squareclass}, condition (B) is equivalent to $\Bcore(\la, t) \in \QQ^{\times 2}$, and condition (C) is equivalent to $\Ccore(\la, t) \in \QQ^{\times 2}$.
+
+\emph{Step 5 (open locus is automatic)}: Substituting into Lemma~\ref{lem:wpsigma-E1E2},
+$$\frac{2 E_1 E_2}{(\la^2 - 2)(t^2 - 2)} = w + \sigma = \frac{2}{\tilde x - \tilde y} \neq 0$$
+(using $\tilde x \neq \tilde y$ from $\tilde y < \tilde x$). Since the denominator $(\la^2 - 2)(t^2 - 2) \neq 0$ (automatic for $\la, t \in \QQ$ since $\sqrt 2 \notin \QQ$), it follows that $E_1\, E_2 \neq 0$.
+
+\emph{Möbius orbit}: Replacing $\la$ by $\la' = (\la - 2)/(\la - 1)$ leaves $w(\la')$ equal to $w(\la) = w$ (Remark~\ref{rem:involution}); the squareclass conditions of (4) are preserved by Remark~\ref{rem:involution}, and $w + \sigma$ is unchanged, so (5) is preserved as well. Same for $t \leftrightarrow t'$. The four-element orbit $\{(\la, t), (\la', t), (\la, t'), (\la', t')\}$ thus all satisfy (1)--(5).
+\end{proof}
+
+\begin{remark}\label{rem:open-auto}
+Conclusion (5) of Theorem~\ref{thm:reduction} is what makes the parity and family exclusion theorems of \S\S\ref{sec:parity}--\ref{sec:family} apply unconditionally to all of $\mathcal{S}$ (cf.\ Theorem~\ref{thm:main}). The boundary loci $E_1(\la, t) = 0$ or $E_2(\la, t) = 0$ correspond, via Lemma~\ref{lem:wpsigma-E1E2}, to $w + \sigma = 0$. The inverse map $(w, \sigma) \mapsto (x, y)$ has denominator $w + \sigma$, so $w + \sigma = 0$ lies outside the affine chart of finite points $(x, y) \in \mathbb{R}^2$ of the unit square; no point of $\mathcal{S}$ corresponds to either boundary divisor.
+\end{remark}
+
+% ================================================================
+\section{The polynomial identity and parity exclusions}\label{sec:parity}
+% ================================================================
+
+\subsection*{Notation}
+
+Throughout the rest of this paper, $\la = a/b \in \QQ$ and $t = c/d \in \QQ$ are written in lowest terms with $\gcd(a, b) = \gcd(c, d) = 1$, $\la \notin \{0, 1, 2\}$, and $(\la, t)$ in the open locus
+\begin{equation}\label{eq:open-locus}
+(\la^2 - 2)(t^2 - 2) E_1(\la, t) E_2(\la, t) \neq 0,
+\end{equation}
+equivalently $(a^2 - 2b^2)(c^2 - 2d^2)(ac + 2bd)((a - 2b) c + 2(a - b) d) \neq 0$ in homogeneous form. Define the bi-homogenizations
+\begin{align}
+N_B(a, b, c, d) &:= b^2 (a - b)^2 (c^2 - 2 d^2)^2 + d^2 (c + d)^2 (a^2 - 2 b^2)^2,\label{eq:NB}\\
+N_C(a, b, c, d) &:= a^2 (a - 2 b)^2 (c^2 - 2 d^2)^2 + c^2 (c + 2 d)^2 (a^2 - 2 b^2)^2,\label{eq:NC}
+\end{align}
+satisfying $N_B = b^4 d^4 \, \Bcore(a/b, c/d)$ and $N_C = b^4 d^4 \, \Ccore(a/b, c/d)$.
+
+\begin{lemma}[Homogeneous factorization identity]\label{lem:NCNB}
+As polynomials in $\ZZ[a, b, c, d]$,
+\begin{equation}\label{eq:identity}
+N_C - 4 N_B = 2 (a^2 - 2 b^2) (c^2 - 2 d^2) (ac + 2bd)\bigl((a - 2b) c + 2 (a - b) d\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both sides are bi-homogeneous of bidegrees $(4, 4)$ in $(a, b, c, d)$. Direct expansion of the right-hand side and term-by-term matching with $N_C - 4 N_B$ verify the identity. Symbolic verification: \cite{ZenodoCode}, \emph{verify\_parity\_family}.
+\end{proof}
+
+\begin{theorem}[Both-odd exclusion]\label{thm:both-odd}
+Suppose $(\la, t) = (a/b, c/d) \in \QQ^2$ with $\gcd(a, b) = \gcd(c, d) = 1$, $\la \notin \{0, 1, 2\}$, $(\la, t)$ in the open locus \eqref{eq:open-locus}, and both $a$ and $c$ odd. Then
+$$\val_2\bigl(N_C(a, b, c, d)\bigr) = 1,$$
+and consequently $\Ccore(\la, t) \notin \QQ^{\times 2}$.
+\end{theorem}
+
+\begin{proof}
+With $a, c$ odd:
+\begin{itemize}[nosep]
+\item $a^2 - 2 b^2$ is odd (odd $-$ even),
+\item $c^2 - 2 d^2$ is odd,
+\item $ac + 2 b d$ is odd (odd $\cdot$ odd $+$ even),
+\item $(a - 2b) c + 2 (a - b) d$ is odd.
+\end{itemize}
+The right-hand side of \eqref{eq:identity} is therefore $2$ times a product of four odd integers, with $\val_2 = 1$. Since $\val_2(4 N_B) \geq 2$, the dominant term gives $\val_2(N_C) = \val_2((N_C - 4 N_B) + 4 N_B) = 1$.
+
+If $\Ccore(\la, t) \in \QQ^{\times 2}$, write $\Ccore = (p/q)^2$ in lowest terms; then $N_C = b^4 d^4 \, \Ccore = (b^2 d^2 p / q)^2$, which is a rational square. Since $N_C \in \ZZ$, it is a perfect integer square, so $\val_2(N_C)$ must be even. This contradicts $\val_2(N_C) = 1$.
+\end{proof}
+
+\begin{theorem}[Both-even exclusion]\label{thm:both-even}
+Suppose $(\la, t) = (a/b, c/d) \in \QQ^2$ with $\gcd(a, b) = \gcd(c, d) = 1$, $\la \notin \{0, 1, 2\}$, $(\la, t)$ in the open locus \eqref{eq:open-locus}, and both $a$ and $c$ even (so $b$ and $d$ are odd). Then
+$$\val_2\bigl(N_B(a, b, c, d)\bigr) = 3,$$
+and consequently $\Bcore(\la, t) \notin \QQ^{\times 2}$.
+\end{theorem}
+
+\begin{proof}
+Write $a = 2 a'$ and $c = 2 c'$. Substituting into \eqref{eq:NB}:
+\begin{align*}
+N_B &= b^2 (2 a' - b)^2 (4 c'^2 - 2 d^2)^2 + d^2 (2 c' + d)^2 (4 a'^2 - 2 b^2)^2\\
+    &= 4 \bigl[ b^2 (2 a' - b)^2 (2 c'^2 - d^2)^2 + d^2 (2 c' + d)^2 (2 a'^2 - b^2)^2 \bigr] = 4 (S_1 + S_2),
+\end{align*}
+the factor $4 = 2^2$ extracted from each squared parenthesis on the right.
+
+Each of $S_1, S_2$ is a product of three odd-integer squares: $b$ is odd, $2 a' - b$ is odd, and $2 c'^2 - d^2$ is odd (since $d$ is odd). Squares of odd integers are $\equiv 1 \pmod 8$, so $S_1 \equiv 1 \pmod 8$ and similarly $S_2 \equiv 1 \pmod 8$. Hence $S_1 + S_2 \equiv 2 \pmod 8$, giving $\val_2(S_1 + S_2) = 1$ and $\val_2(N_B) = 2 + 1 = 3$.
+
+Since $b, d$ are odd, $\val_2(b^4 d^4) = 0$. If $\Bcore(\la, t) \in \QQ^{\times 2}$, then $N_B = b^4 d^4 \, \Bcore$ is a rational square; being an integer, it is a perfect integer square, so $\val_2(N_B)$ is even. This contradicts $\val_2(N_B) = 3$.
+\end{proof}
+
+\begin{corollary}[Mixed-parity necessary condition]\label{cor:mixed}
+If both $\Bcore(\la, t) \in \QQ^{\times 2}$ and $\Ccore(\la, t) \in \QQ^{\times 2}$ for $(\la, t)$ in the open locus, then $a$ and $c$ have opposite parities.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:both-odd} excludes both $a, c$ odd; Theorem~\ref{thm:both-even} excludes both $a, c$ even.
+\end{proof}
+
+\subsection{Exact 2-adic and 3-adic local criteria}\label{sec:local-exact}
+
+Theorems~\ref{thm:both-odd}--\ref{thm:both-even} together show that mixed parity is \emph{necessary} for $\Bcore, \Ccore \in \QQ^{\times 2}$. The next two propositions sharpen this to a local-at-$2$ and a local-at-$3$ \emph{characterization}.
+
+\begin{proposition}[Exact 2-adic squareclass criterion]\label{prop:two-adic-iff}
+With $(a, b, c, d)$ as in the notation of \S\ref{sec:parity}, both $N_B(a, b, c, d)$ and $N_C(a, b, c, d)$ are non-zero $2$-adic squares if and only if $a$ and $c$ have opposite parities.
+\end{proposition}
+
+\begin{proof}
+Theorems~\ref{thm:both-odd}--\ref{thm:both-even} give the implication \emph{$2$-adic squares $\Rightarrow$ mixed parity}. We prove the converse.
+
+Without loss of generality, assume $a$ is even and $c$ is odd; the symmetric case $a$ odd, $c$ even follows by an identical argument with the roles of the two factors interchanged. Then $b$ is odd (else $\gcd(a, b)$ would be even).
+
+\emph{Computation of $N_B$ modulo $8$.} Write $a = 2 a'$, so $a^2 - 2 b^2 = 2(2 a'^2 - b^2) = 2 A'$ with $A'$ odd. Then $A'^2 \equiv 1 \pmod 8$, so $(a^2 - 2 b^2)^2 = 4 A'^2 \equiv 4 \pmod{32}$.
+\begin{itemize}[nosep]
+\item The first term of $N_B$, namely $b^2(a-b)^2(c^2 - 2 d^2)^2$, is a product of three odd-integer squares (since $b$, $a-b$, and $c^2 - 2d^2$ are all odd), hence $\equiv 1 \pmod 8$.
+\item The second term of $N_B$, namely $d^2 (c+d)^2 (a^2 - 2 b^2)^2$, equals $4\, d^2 (c+d)^2 A'^2$. If $d$ is odd, then $c + d$ is even (odd $+$ odd), so $(c+d)^2 \equiv 0 \pmod 4$ and the term has $v_2 \geq 4$; if $d$ is even, then $d^2 \equiv 0 \pmod 4$ and the term again has $v_2 \geq 4$.
+\end{itemize}
+Hence $N_B \equiv 1 \pmod 8$, so $N_B$ is a $2$-adic square.
+
+\emph{Computation of $N_C$ modulo $32$.} With $a = 2 a'$, $a^2 (a - 2b)^2 = 4 a'^2 \cdot 4 (a' - b)^2 = 16 a'^2 (a' - b)^2$.
+\begin{itemize}[nosep]
+\item The first term of $N_C$, namely $a^2 (a-2b)^2 (c^2 - 2 d^2)^2 = 16 a'^2 (a' - b)^2 (c^2 - 2 d^2)^2$, has $v_2 \geq 6$: $(c^2 - 2d^2)^2$ is an odd square ($v_2 = 0$), and the factor $a'^2 (a'-b)^2$ is divisible by $4$ in either parity sub-case. (If $a'$ is even, $a'^2 \equiv 0 \pmod 4$. If $a'$ is odd, then $a' - b$ is even since $b$ is odd, so $(a'-b)^2 \equiv 0 \pmod 4$.) Combined with the prefactor $16$, the first term is $\equiv 0 \pmod {64}$.
+\item The second term of $N_C$, namely $c^2 (c+2 d)^2 (a^2 - 2 b^2)^2 = 4 c^2 (c + 2 d)^2 A'^2$, with $c$ odd and $c + 2 d$ odd, equals $4$ times a product of three odd squares, hence $\equiv 4 \pmod{32}$.
+\end{itemize}
+Adding: $N_C \equiv 0 + 4 \equiv 4 \pmod{32}$. Setting $N_C = 4 Z$, we have $Z \equiv 1 \pmod 8$ (the first term contributes $\equiv 0 \pmod{16}$ after dividing by $4$), so $N_C / 4$ has unit residue $1$ mod $8$ and $N_C$ is a $2$-adic square.
+
+Since $b^4 d^4$ is a $2$-adic unit (when $d$ is odd) or a perfect $2$-adic fourth power times a unit (when $d$ is even, with $v_2(b^4 d^4) = 4 v_2(d) \in 4\ZZ$), the $2$-adic squareclass of $N_B$ (resp.\ $N_C$) coincides with that of $\Bcore = N_B / (b^4 d^4)$ (resp.\ $\Ccore$).
+\end{proof}
+
+\begin{proposition}[Exact 3-adic squareclass criterion]\label{prop:three-adic-iff}
+With $(a, b, c, d)$ as above, both $N_B$ and $N_C$ are non-zero $3$-adic squares if and only if
+\begin{equation}\label{eq:3adic-cond}
+(ac + 2bd)\bigl((a-2b)c + 2(a-b)d\bigr) \equiv 0 \pmod 3.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We work in $\mathbb{F}_3$. Since $-1$ is not a square modulo $3$ (the squares in $\mathbb{F}_3^\times$ are $\{1\}$, while $2 \equiv -1$ is not), and $(a, b)$ are coprime, the leading factor $a^2 - 2b^2 \equiv a^2 + b^2 \pmod 3$ is non-zero modulo $3$ (as $a^2 + b^2 \equiv 0$ would force $a \equiv b \equiv 0$, contradicting $\gcd(a, b) = 1$); moreover $(a^2 + b^2)^2 \equiv 1 \pmod 3$. The same holds for $c^2 - 2 d^2$.
+
+Modulo $3$,
+$$
+N_B \equiv (b(a-b))^2 + (d(c+d))^2 \pmod 3, \qquad N_C \equiv (a(a-2b))^2 + (c(c+2d))^2 \pmod 3.
+$$
+A sum of two non-zero $\mathbb{F}_3$-squares is $1 + 1 = 2 \not\in \mathbb{F}_3^{\times 2}$, hence is not a $3$-adic square. So for $N_B$ to be a non-zero $3$-adic square, at least one of $b(a-b)$ and $d(c+d)$ must vanish mod $3$, equivalently
+\begin{equation}\label{eq:NB-mod3}
+\bar\la \in \{1, \infty\} \quad \text{or} \quad \bar t \in \{-1, \infty\},
+\end{equation}
+where $\bar\la = (a : b)$ and $\bar t = (c : d)$ in $\mathbb{P}^1(\mathbb{F}_3)$. Similarly, for $N_C$,
+\begin{equation}\label{eq:NC-mod3}
+\bar\la \in \{0, -1\} \quad \text{or} \quad \bar t \in \{0, 1\}.
+\end{equation}
+
+Direct enumeration of the $4 \times 4 = 16$ residue pairs $(\bar\la, \bar t) \in \mathbb{P}^1(\mathbb{F}_3)^2$ shows that exactly $8$ of them satisfy both \eqref{eq:NB-mod3} and \eqref{eq:NC-mod3}: namely
+$$
+(\bar\la, \bar t) \in \bigl\{(0, -1), (0, \infty), (1, 0), (1, 1), (-1, -1), (-1, \infty), (\infty, 0), (\infty, 1)\bigr\}.
+$$
+At each such pair, exactly one of the two summands of $N_B$ (resp.\ of $N_C$) is non-zero mod $3$ and equals $1$ (a square in $\mathbb{F}_3^\times$), so $N_B \equiv 1 \pmod 3$ and $N_C \equiv 1 \pmod 3$ as $\mathbb{F}_3$-units, hence both are $3$-adic squares (as $3$-adic units with unit residue $1$). In particular, no surviving pair has both summands of $N_B$ \textup{(}or both of $N_C$\textup{)} simultaneously vanishing mod $3$, so no higher-order $3$-adic analysis is needed: the both-zero degeneracy $\{\bar\la \in \{1, \infty\}\} \cap \{\bar t \in \{-1, \infty\}\}$ for $N_B$ corresponds to $(\bar\la, \bar t) \in \{(1, -1), (1, \infty), (\infty, -1), (\infty, \infty)\}$, none of which is among the eight surviving pairs (each violates \eqref{eq:NC-mod3}); the analogous check holds for $N_C$.
+
+The eight surviving pairs are precisely $\{(\bar\la, \bar t) : \bar t = 1/\bar\la\} \cup \{(\bar\la, \bar t) : \bar t = (\bar\la - 1)/(\bar\la + 1)\}$; equivalently, $\bar\la \bar t \equiv 1 \pmod 3$ or $\bar t (\bar\la + 1) \equiv \bar\la - 1 \pmod 3$. The first condition is $ac \equiv bd \pmod 3$, equivalently $ac + 2bd \equiv 0 \pmod 3$; the second is $(a + b)c \equiv (a - b)d \pmod 3$, equivalently $(a - 2b)c + 2(a - b)d \equiv 0 \pmod 3$. Together these give~\eqref{eq:3adic-cond}.
+
+Finally, since $b^4 d^4$ is a $3$-adic unit and a $3$-adic square (any rational unit is a $3$-adic square iff it is a square mod $3$, and $b^4 d^4 \equiv 1 \pmod 3$ for $\gcd(a, b) = \gcd(c, d) = 1$), the $3$-adic squareclass of $N_B = b^4 d^4 \, \Bcore$ coincides with that of $\Bcore$, and similarly for $N_C$ and $\Ccore$. Hence the criterion stated for $N_B, N_C$ transfers verbatim to $\Bcore, \Ccore$.
+\end{proof}
+
+% ================================================================
+\section{An explicit four-element family}\label{sec:family}
+% ================================================================
+
+\begin{proposition}\label{prop:Bcore-values}
+For any $\la \in \QQ \setminus \{0, 1, 2\}$, the values of $\Bcore(\la, t)$ at the four $t$-values
+\begin{equation}\label{eq:family}
+t \in \bigl\{\, \la - 2,\ -\la,\ -(\la - 2)/(\la - 1),\ -\la/(\la - 1)\,\bigr\}
+\end{equation}
+are
+\begin{align*}
+\Bcore(\la, \la - 2) &= 2 (\la - 1)^2 (\la^2 - 2\la + 2)^2,\\
+\Bcore(\la, -\la) &= 2 (\la - 1)^2 (\la^2 - 2)^2,\\
+\Bcore\bigl(\la, -(\la - 2)/(\la - 1)\bigr) &= 2 (\la^2 - 2)^2 / (\la - 1)^2,\\
+\Bcore\bigl(\la, -\la/(\la - 1)\bigr) &= 2 (\la^2 - 2\la + 2)^2 / (\la - 1)^2.
+\end{align*}
+In each case, $\Bcore(\la, t) = 2 \cdot (\textup{rational square in } \QQ(\la))$.
+\end{proposition}
+
+\begin{proof}
+Direct evaluation. We illustrate $t = \la - 2$; the other three are analogous.
+
+Setting $A := \la^2 - 4\la + 2$ and $B := \la^2 - 2$, one has
+$$
+A + B = 2\la^2 - 4\la = 2 \la (\la - 2), \qquad A - B = -4 (\la - 1),
+$$
+so
+$$
+A^2 + B^2 = \tfrac{1}{2}\bigl((A + B)^2 + (A - B)^2\bigr) = \tfrac{1}{2}\bigl(4 \la^2 (\la - 2)^2 + 16 (\la - 1)^2\bigr) = 2\bigl(\la^2 (\la - 2)^2 + 4 (\la - 1)^2\bigr).
+$$
+Direct expansion gives $\la^2 (\la - 2)^2 + 4 (\la - 1)^2 = \la^4 - 4 \la^3 + 8 \la^2 - 8 \la + 4 = (\la^2 - 2\la + 2)^2$, so $A^2 + B^2 = 2 (\la^2 - 2\la + 2)^2$.
+
+For $t = \la - 2$: $t^2 - 2 = A$ and $t + 1 = \la - 1$, so
+$$
+\Bcore(\la, \la - 2) = (\la - 1)^2 A^2 + (\la - 1)^2 B^2 = (\la - 1)^2 (A^2 + B^2) = 2 (\la - 1)^2 (\la^2 - 2\la + 2)^2.
+$$
+The other three values follow by analogous direct evaluation; symbolic verification of all four: \cite{ZenodoCode}, \emph{verify\_parity\_family}.
+\end{proof}
+
+\begin{theorem}[Algebraic-family exclusion]\label{thm:family-exclusion}
+For any rational $\la \notin \{0, 1, 2\}$ and $t$ equal to one of the four values \eqref{eq:family}, $\val_2(\Bcore(\la, t))$ is odd. Consequently $\Bcore(\la, t) \notin \QQ^{\times 2}$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:Bcore-values}, $\Bcore(\la, t) = 2 \cdot s_t(\la)^2$ in each case, where $s_t \in \QQ(\la)$ is an explicit rational function. The factors appearing in $s_t$ are $\la - 1$, $\la^2 - 2$, and $\la^2 - 2\la + 2 = (\la - 1)^2 + 1$; none of these has a rational zero in $\QQ \setminus \{0, 1, 2\}$ (the first vanishes at $\la = 1$, excluded; the second has irrational zeros $\pm\sqrt 2$; the third has discriminant $-4 < 0$). Hence $s_t(\la) \in \QQ^\times$ and $\val_2(s_t(\la))$ is a finite integer, so
+$$
+\val_2(\Bcore(\la, t)) = \val_2(2) + 2 \, \val_2(s_t(\la)) = 1 + 2 \, \val_2(s_t(\la)),
+$$
+which is odd. Rational squares have even $2$-adic valuation; this gives the contradiction.
+\end{proof}
+
+\begin{theorem}[Parity at the four $t$-values]\label{thm:parity-match}
+Let $\la = a/b \in \QQ$ in lowest terms with $\la \notin \{0, 1, 2\}$. For each of the four $t$-values \eqref{eq:family}, write $t = c/d$ in lowest terms. Then $a \equiv c \pmod 2$.
+\end{theorem}
+
+\begin{proof}
+Case $t = \la - 2 = (a - 2 b)/b$: $\gcd(a - 2 b, b) = \gcd(a, b) = 1$, so the right-hand side is in lowest terms with $c = a - 2 b$, $d = b$, giving $c \equiv a \pmod 2$.
+
+Case $t = -\la = -a/b$: in lowest terms $c = -a$, $d = b$, giving $c \equiv a \pmod 2$.
+
+Case $t = -(\la - 2)/(\la - 1) = -(a - 2 b)/(a - b)$: any common divisor of $a - 2 b$ and $a - b$ divides their difference $b$ and (by $a = (a - b) + b$) also $a$; since $\gcd(a, b) = 1$, the common divisor is $1$. The fraction is in lowest terms, $c = -(a - 2 b) = 2 b - a$, $d = a - b$, and $c \equiv -a \equiv a \pmod 2$.
+
+Case $t = -\la/(\la - 1) = -a/(a - b)$: any common divisor of $a$ and $a - b$ divides $b$, hence is $\gcd(a, b) = 1$. The fraction is in lowest terms, $c = -a$, $d = a - b$, and $c \equiv a \pmod 2$.
+\end{proof}
+
+\begin{remark}[Alternative route to the simultaneous system]\label{rem:redundant}
+Theorem~\ref{thm:parity-match} shows that each of the four $t$-values in \eqref{eq:family} has $c \equiv a \pmod 2$, that is, both-odd or both-even. This is \emph{not} a second proof of Theorem~\ref{thm:family-exclusion} (which excludes $\Bcore \in \QQ^{\times 2}$ alone): in the both-odd case, Theorem~\ref{thm:both-odd} excludes $\Ccore \in \QQ^{\times 2}$, not $\Bcore$. What it does provide is an alternative route to the conclusion of Theorem~\ref{thm:main}\,(2): if $\Bcore$ and $\Ccore$ are \emph{simultaneously} in $\QQ^{\times 2}$, then by Corollary~\ref{cor:mixed} the parities of $a$ and $c$ are opposite, contradicting Theorem~\ref{thm:parity-match}'s $a \equiv c \pmod 2$ at the family $t$-values. This alternative route requires the open-locus condition for the four family values; for $\la \in \QQ \setminus \{0, 1, 2\}$ this holds because the possible zeros of $t^2 - 2$, $E_1$, $E_2$ at those $t$-values are $\la = \pm\sqrt 2$, $\la \in \{2 \pm \sqrt 2\}$, or roots of $\la^2 - 2\la + 2$ (discriminant $-4$), none of which lie in $\QQ$.
+\end{remark}
+
+\begin{corollary}[Off-family necessary condition]\label{cor:off-family}
+If $\Bcore(\la, t) \in \QQ^{\times 2}$ for some rational $(\la, t)$ with $\la \notin \{0, 1, 2\}$, then $t \notin \bigl\{\la - 2,\ -\la,\ -(\la - 2)/(\la - 1),\ -\la/(\la - 1)\bigr\}$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:family-exclusion} excludes $\Bcore \in \QQ^{\times 2}$ at each of the four values.
+\end{proof}
+
+% ================================================================
+\section{Combined obstruction on \texorpdfstring{$\mathcal{S}$}{S}}\label{sec:combined}
+% ================================================================
+
+\begin{theorem}[Mixed parity and off-family for $\mathcal{S}$]\label{thm:main}
+Let $(x, y) \in \mathcal{S}$, and let $(\la, t) \in \QQ^2$ be any pair of Pell parameters supplied by Theorem~\ref{thm:reduction}, with $\la = a/b$ and $t = c/d$ in lowest terms. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+\item $a$ and $c$ have opposite parities;
+\item $t \notin \bigl\{\la - 2,\ -\la,\ -(\la - 2)/(\la - 1),\ -\la/(\la - 1)\bigr\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:reduction}, $\Bcore(\la, t), \Ccore(\la, t) \in \QQ^{\times 2}$, $\la \notin \{0, 1, 2\}$, and the open locus condition $(\la^2 - 2)(t^2 - 2) E_1 E_2 \neq 0$ holds (with $\la^2 - 2, t^2 - 2 \neq 0$ automatic and $E_1 E_2 \neq 0$ from Theorem~\ref{thm:reduction}\,(5)). Corollary~\ref{cor:mixed} then gives (1), and Corollary~\ref{cor:off-family} gives (2).
+\end{proof}
+
+\subsection{Diagonal denominator obstruction}\label{sec:denom-12}
+
+The exact $2$-adic and $3$-adic criteria of \S\ref{sec:local-exact} translate into a concrete arithmetic obstruction on the original coordinates.
+
+\begin{theorem}[Diagonal denominator divisible by $12$]\label{thm:denom12}
+Let $(x, y) \in \mathcal{S}$, and let $(\tilde x, \tilde y)$ be its chamber representative as in Theorem~\ref{thm:reduction}. Then
+\begin{equation}\label{eq:vp-bounds}
+\val_2(\tilde x - \tilde y) \leq -2, \qquad \val_3(\tilde x - \tilde y) \leq -1.
+\end{equation}
+Equivalently, the lowest-terms denominator of $\tilde x - \tilde y$ is divisible by $12 = 2^2 \cdot 3$. Consequently, for every $(x, y) \in \mathcal{S}$, at least one of $x - y$ or $x + y - 1$ has lowest-terms denominator divisible by $12$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:reduction}, $\tilde x - \tilde y = 2 / (w + \sigma)$ where $w = w(\la)$ and $\sigma = \sigma(t)$ for the supplied Pell parameters. By Lemma~\ref{lem:wpsigma-E1E2},
+$$
+\tilde x - \tilde y = \frac{2}{w + \sigma} = \frac{(\la^2 - 2)(t^2 - 2)}{E_1(\la, t)\, E_2(\la, t)}.
+$$
+Substituting $\la = a/b$, $t = c/d$ in lowest terms and homogenizing, this becomes
+\begin{equation}\label{eq:diff-formula}
+\tilde x - \tilde y = \frac{(a^2 - 2 b^2)(c^2 - 2 d^2)}{(ac + 2bd)\bigl((a - 2b) c + 2(a - b) d\bigr)}.
+\end{equation}
+
+\emph{$2$-adic bound.} By Theorem~\ref{thm:main}\,(1), $a$ and $c$ have opposite parities. Without loss of generality assume $a$ is even and $c$ is odd; the symmetric case is analogous. Then $b$ is odd, and
+\begin{itemize}[nosep]
+\item $\val_2(a^2 - 2b^2) = 1$ (since $a^2 \equiv 0 \pmod 4$ and $2b^2 \equiv 2 \pmod 4$);
+\item $\val_2(c^2 - 2d^2) = 0$ (since $c$ is odd).
+\end{itemize}
+For the denominator factors, we claim
+\begin{equation}\label{eq:E1E2-2adic}
+\val_2(ac + 2bd) + \val_2((a - 2b) c + 2(a - b) d) \geq 3.
+\end{equation}
+Write $a = 2 A$. Then $ac + 2bd = 2(Ac + bd)$ and $(a - 2b)c + 2(a - b)d = 2\bigl((A - b)c + (a - b)d\bigr)$, so both $E_1^h$ and $E_2^h$ are even. We show that exactly one of $E_1^h/2$, $E_2^h/2$ is even (the other being odd), giving $\val_2(E_1^h) + \val_2(E_2^h) \geq 1 + 1 + \val_2(E_1^h/2) + \val_2(E_2^h/2) \geq 3$. Modulo $2$, with $b, c$ odd:
+$$
+\frac{E_1^h}{2} = Ac + bd \equiv A + d \pmod 2,
+$$
+$$
+\frac{E_2^h}{2} = (A - b) c + (a - b) d \equiv (A + 1) + d \equiv A + d + 1 \pmod 2,
+$$
+where $A - b \equiv A + 1 \pmod 2$ (using $b$ odd) and $a - b \equiv 1 \pmod 2$ (using $a$ even, $b$ odd). The two residues differ by $1$, so exactly one is $0 \pmod 2$ and the other is $1 \pmod 2$. The symmetric case $a$ odd, $c = 2 C$ even, $d$ odd is identical with $A, b, c, d$ replaced by $C, d, a, b$. Therefore
+$$
+\val_2(\tilde x - \tilde y) = \val_2(a^2 - 2b^2) + \val_2(c^2 - 2d^2) - \val_2(E_1^h) - \val_2(E_2^h) \leq 1 + 0 - 3 = -2.
+$$
+
+\emph{$3$-adic bound.} Since $\la, t \in \QQ$, the factors $a^2 - 2 b^2 \equiv a^2 + b^2 \pmod 3$ and $c^2 - 2 d^2 \equiv c^2 + d^2 \pmod 3$ are non-zero mod $3$ (the alternative $a \equiv b \equiv 0 \pmod 3$ contradicts $\gcd(a, b) = 1$). So $\val_3(a^2 - 2 b^2) = \val_3(c^2 - 2 d^2) = 0$. By Proposition~\ref{prop:three-adic-iff}, the simultaneous square condition forces $E_1^h E_2^h \equiv 0 \pmod 3$, so $\val_3(E_1^h) + \val_3(E_2^h) \geq 1$. Therefore
+$$
+\val_3(\tilde x - \tilde y) \leq 0 + 0 - 1 = -1.
+$$
+
+\emph{Translation to original coordinates.} Under the action of the dihedral group of the unit square, the chamber representative $(\tilde x, \tilde y)$ is one of the eight images of $(x, y)$. Direct enumeration shows that $\tilde x - \tilde y \in \{\pm(x - y), \pm(x + y - 1)\}$ in all eight cases. The valuation bounds \eqref{eq:vp-bounds} are invariant under sign change, so at least one of $x - y$ and $x + y - 1$ has lowest-terms denominator divisible by $12$.
+\end{proof}
+
+\begin{remark}\label{rem:denom-search}
+Theorem~\ref{thm:denom12} provides an effective sieve: in any height-bounded search for $(x, y) \in \mathcal{S}$, one may discard every pair for which neither $x - y$ nor $x + y - 1$ has denominator divisible by $12$.
+\end{remark}
+
+\begin{remark}[Status of the conclusion]\label{rem:status}
+Theorem~\ref{thm:main} is unconditional: the open locus condition is automatic by Theorem~\ref{thm:reduction}\,(5), so no extra hypothesis is needed. We do not, however, claim $\mathcal{S} = \varnothing$. Theorem~\ref{thm:main} restricts $(\la, t)$ to mixed-parity numerators and $t$ outside the four-element family, but rational pairs satisfying these two restrictions are abundant; the further constraint to be ruled out is the simultaneous squareclass system $\Bcore(\la, t), \Ccore(\la, t) \in \QQ^{\times 2}$.
+
+A caveat: the boundary divisors $E_1 = 0$ and $E_2 = 0$ themselves contain infinite simultaneous squareclass families. For instance, on $E_1 = 0$ (so $t = -2/\la$), direct substitution gives
+$$\Bcore(\la, -2/\la) = \left(\frac{(\la^2 - 2)(\la^2 - 2\la + 2)}{\la^2}\right)^2, \qquad \Ccore(\la, -2/\la) = \left(\frac{2(\la^2 - 2)(\la^2 - 2\la + 2)}{\la^2}\right)^2,$$
+both in $\QQ^{\times 2}$ for every rational $\la \notin \{0, \pm\sqrt 2\}$, with $(\la, t) = (-10, 1/5)$ a concrete instance having mixed parity and $t$ outside the four-element family. Such boundary pairs are \emph{irrelevant} to $\mathcal{S}$: by Theorem~\ref{thm:reduction}\,(5), Pell parameters arising from $\mathcal{S}$ satisfy $E_1 E_2 \neq 0$, so they cannot lie on either boundary.
+
+The remaining problem relevant to the four-corner question is therefore the simultaneous squareclass system $\Bcore, \Ccore \in \QQ^{\times 2}$ \emph{inside the open locus} \eqref{eq:open-locus}, together with the chamber compatibility $w(\la) > 1$, $\sigma(t) > 1$. Sections~\ref{sec:s-slope}--\ref{sec:pell-chord} below reformulate this residual obstruction as an explicit Pell-chord involution problem on a family of intersections of three quadrics, generically of arithmetic genus five.
+\end{remark}
+
+% ================================================================
+\section{M\"obius quotient and \texorpdfstring{$\mathcal{S}$}{S}-slope normal form}\label{sec:s-slope}
+% ================================================================
+
+The residual squareclass system left open by Theorem~\ref{thm:main} admits a sequence of birational reformulations that progressively compress the variables. We follow this chain to its terminus, a normal form involving four rational Pythagorean slopes satisfying a single quadratic-linear relation.
+
+\subsection{The reciprocal substitution}\label{sec:reciprocal}
+
+Recall $\la = a/b, t = c/d \in \QQ$ in lowest terms with $\la \notin \{0, 1, 2\}$. For chamber-compatible parameters supplied by Theorem~\ref{thm:reduction}, the chamber condition $\sigma(t) > 1$ further forces $t \neq -1$ (since $\sigma(-1) = 1$); we therefore work throughout under $\la \neq 1$ and $t \neq -1$. Define
+\begin{equation}\label{eq:PQ}
+P := \frac{\la^2 - 2}{\la - 1}, \qquad Q := \frac{t^2 - 2}{t + 1}.
+\end{equation}
+The substitution $\la \mapsto P$ is a $2$-to-$1$ rational map: writing $L = \la - 1$, one has $P = L + 2 - 1/L$, so $P \in \QQ$ determines $L$ as a root of $L^2 - (P - 2) L - 1 = 0$. Hence $\la \in \QQ$ if and only if $(P - 2)^2 + 4 \in \QQ^{\times 2}$. Similarly with $T = t + 1$, $Q = T - 2 - 1/T$, and $t \in \QQ$ if and only if $(Q + 2)^2 + 4 \in \QQ^{\times 2}$.
+
+\begin{proposition}[$\Bcore$, $\Ccore$ in $(P, Q)$ coordinates]\label{prop:PQ-form}
+For all $\la, t \in \QQ$ with $\la \neq 1, t \neq -1, \la^2 \neq 2 \neq t^2$,
+\begin{equation}\label{eq:PQ-Bcore}
+\Bcore(\la, t) = (\la - 1)^2 (t + 1)^2 \cdot (P^2 + Q^2),
+\end{equation}
+\begin{equation}\label{eq:PQ-Ccore}
+\Ccore(\la, t) = (\la - 1)^2 (t + 1)^2 \cdot \bigl((P - 2)^2 Q^2 + P^2 (Q + 2)^2\bigr).
+\end{equation}
+Consequently, $\Bcore \in \QQ^{\times 2}$ if and only if $P^2 + Q^2 \in \QQ^{\times 2}$, and $\Ccore \in \QQ^{\times 2}$ if and only if $(P - 2)^2 Q^2 + P^2 (Q + 2)^2 \in \QQ^{\times 2}$.
+\end{proposition}
+
+\begin{proof}
+Direct expansion. With $A = \la^2 - 2$ and $D = t^2 - 2$,
+\begin{align*}
+\Bcore(\la, t)
+&= (\la - 1)^2 D^2 + (t + 1)^2 A^2 \\
+&= (\la - 1)^2 (t + 1)^2 \left[\left(\frac{D}{t+1}\right)^2 + \left(\frac{A}{\la - 1}\right)^2\right] \\
+&= (\la - 1)^2 (t + 1)^2 (Q^2 + P^2).
+\end{align*}
+For $\Ccore$, use $\la(\la - 2) = (\la - 1)^2 - 1 = L^2 - 1$ and $t(t + 2) = (t + 1)^2 - 1 = T^2 - 1$, so $\la(\la - 2)/L = L - 1/L = P - 2$ and $t(t + 2)/T = T - 1/T = Q + 2$. Then
+$$
+\Ccore = (\la(\la - 2))^2 D^2 + (t(t + 2))^2 A^2 = L^2 T^2 \left[\left(\frac{L^2 - 1}{L}\right)^2 \left(\frac{D}{T}\right)^2 + \left(\frac{T^2 - 1}{T}\right)^2 \left(\frac{A}{L}\right)^2\right]
+$$
+$$
+= (\la - 1)^2 (t + 1)^2 \bigl((P - 2)^2 Q^2 + (Q + 2)^2 P^2\bigr).
+$$
+The squareclass equivalences follow because $(\la - 1)^2 (t + 1)^2 \in \QQ^{\times 2}$.
+\end{proof}
+
+\subsection{Chamber sign normalization}\label{sec:chamber-sign}
+
+Recall the M\"obius involutions of Remark~\ref{rem:involution}: $\la \mapsto (\la - 2)/(\la - 1)$ on the $\la$-side, $t \mapsto -(t + 2)/(t + 1)$ on the $t$-side, each preserving the squareclass conditions on $\Bcore, \Ccore$ (verified by Pillar~7 of \cite{ZenodoCode}).
+
+\begin{lemma}\label{lem:chamber-sign}
+For any chamber-compatible $(\la, t)$ \textup{(}i.e.\ $w(\la) > 1$ and $\sigma(t) > 1$\textup{)}, $P < 0$ and $Q > 0$.
+\end{lemma}
+
+\begin{proof}
+The chamber condition $w(\la) > 1$ rewrites as $w(\la) - 1 = -4(\la - 1)/(\la^2 - 2) > 0$, so $\la - 1$ and $\la^2 - 2$ have opposite signs. Hence $\la \in (1, \sqrt 2) \cup (-\infty, -\sqrt 2)$:
+\begin{itemize}[nosep]
+\item If $\la \in (1, \sqrt 2)$: $\la - 1 > 0$ and $\la^2 - 2 < 0$, so $P = (\la^2 - 2)/(\la - 1) < 0$.
+\item If $\la \in (-\infty, -\sqrt 2)$: $\la - 1 < 0$ and $\la^2 - 2 > 0$, so $P = (\la^2 - 2)/(\la - 1) < 0$.
+\end{itemize}
+Either way, $P < 0$.
+
+Similarly $\sigma(t) > 1$ rewrites as $\sigma(t) - 1 = 4(t + 1)/(t^2 - 2) > 0$, so $t + 1$ and $t^2 - 2$ have the same sign. Hence $t \in (\sqrt 2, \infty) \cup (-\sqrt 2, -1)$:
+\begin{itemize}[nosep]
+\item If $t \in (\sqrt 2, \infty)$: $t + 1 > 0$ and $t^2 - 2 > 0$, so $Q = (t^2 - 2)/(t + 1) > 0$.
+\item If $t \in (-\sqrt 2, -1)$: $t + 1 < 0$ and $t^2 - 2 < 0$, so $Q = (t^2 - 2)/(t + 1) > 0$.
+\end{itemize}
+Either way, $Q > 0$.
+\end{proof}
+
+\begin{remark}\label{rem:p-q-mobius-invariant}
+The values of $P$ and $Q$ are M\"obius-invariant: under $\la \mapsto (\la - 2)/(\la - 1)$ one verifies directly that $P$ is fixed, and similarly $Q$ is fixed under $t \mapsto -(t + 2)/(t + 1)$. Lemma~\ref{lem:chamber-sign} therefore applies to every member of the M\"obius orbit.
+\end{remark}
+
+In what follows, set
+\begin{equation}\label{eq:pq}
+p := -P > 0, \qquad q := Q > 0.
+\end{equation}
+
+\subsection{The reciprocal substitution and four-square Pythagorean grid}\label{sec:uv-grid}
+
+The squareclass conditions of \S\ref{sec:reciprocal} translate, under \eqref{eq:pq}, to
+\begin{equation}\label{eq:pq-system}
+p^2 + q^2,\quad (p + 2)^2 + 4,\quad (q + 2)^2 + 4,\quad (p + 2)^2 q^2 + p^2 (q + 2)^2 \in \QQ^{\times 2}.
+\end{equation}
+\textup{(}The first comes from $\Bcore \in \QQ^{\times 2}$ via $P^2 + Q^2 = p^2 + q^2$; the second from rationality of $\la$ via $(P - 2)^2 + 4 = (-p - 2)^2 + 4 = (p + 2)^2 + 4$; the third symmetrically; the fourth from $\Ccore \in \QQ^{\times 2}$ via $(P - 2)^2 Q^2 + P^2 (Q + 2)^2 = (p + 2)^2 q^2 + p^2 (q + 2)^2$.\textup{)}
+
+Now apply the \emph{reciprocal substitution}
+\begin{equation}\label{eq:uv}
+u := \frac{2}{p}, \qquad v := \frac{2}{q}.
+\end{equation}
+Both $u, v \in \QQ_{> 0}$ since $p, q > 0$.
+
+\begin{proposition}[Pythagorean grid]\label{prop:pyth-grid}
+Under \eqref{eq:pq} and \eqref{eq:uv}, the system \eqref{eq:pq-system} is equivalent to
+\begin{equation}\label{eq:uv-grid}
+u^2 + v^2,\qquad
+u^2 + (u + 1)^2,\qquad
+v^2 + (v + 1)^2,\qquad
+(u + 1)^2 + (v + 1)^2 \in \QQ^{\times 2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Direct algebraic identities. With $p = 2/u$ and $q = 2/v$:
+\begin{itemize}[nosep]
+\item $p^2 + q^2 = \dfrac{4}{u^2} + \dfrac{4}{v^2} = \dfrac{4(u^2 + v^2)}{u^2 v^2}$. Since $4 / (u v)^2 \in \QQ^{\times 2}$, the squareclass of $p^2 + q^2$ equals that of $u^2 + v^2$.
+\item $(p + 2)^2 + 4 = \dfrac{4(u + 1)^2}{u^2} + 4 = \dfrac{4\,[(u + 1)^2 + u^2]}{u^2}$. Hence the squareclass of $(p + 2)^2 + 4$ equals that of $u^2 + (u + 1)^2$.
+\item $(q + 2)^2 + 4$ becomes $v^2 + (v + 1)^2$ analogously.
+\item $(p + 2)^2 q^2 + p^2 (q + 2)^2 = \dfrac{4(u + 1)^2}{u^2} \cdot \dfrac{4}{v^2} + \dfrac{4}{u^2} \cdot \dfrac{4(v + 1)^2}{v^2} = \dfrac{16\,[(u + 1)^2 + (v + 1)^2]}{u^2 v^2}$, with squareclass equal to that of $(u + 1)^2 + (v + 1)^2$.
+\end{itemize}
+The equivalence \eqref{eq:pq-system} $\Leftrightarrow$ \eqref{eq:uv-grid} follows.
+\end{proof}
+
+\begin{remark}\label{rem:grid-pair}
+The grid \eqref{eq:uv-grid} encodes precisely four rational Pythagorean pairs: $(u, v)$, $(u, u+1)$, $(v, v+1)$, $(u+1, v+1)$. Equivalently, the matrix
+$$
+\begin{pmatrix} u & v \\ u + 1 & v + 1 \end{pmatrix}
+$$
+has both rows and both columns in the set of rational Pythagorean pairs.
+\end{remark}
+
+\subsection{The \texorpdfstring{$S$}{S}-slope reformulation}\label{sec:S-slope}
+
+\begin{definition}\label{def:S}
+The \emph{set of rational Pythagorean slopes} is
+\begin{equation}\label{eq:S-def}
+S := \{\alpha \in \QQ_{> 0} : 1 + \alpha^2 \in \QQ^{\times 2}\}.
+\end{equation}
+\textup{(}The italic letter $S$ used here is distinct from the calligraphic $\mathcal{S}$ denoting the four-corner solution set in \S\ref{sec:intro}.\textup{)}
+\end{definition}
+
+\begin{theorem}[$S$-slope normal form]\label{thm:S-slope}
+For $u, v \in \QQ_{> 0}$, the four-square grid \eqref{eq:uv-grid} holds if and only if the four ratios
+\begin{equation}\label{eq:alphas}
+\alpha_1 := \frac{u}{u + 1}, \quad \alpha_2 := \frac{v}{u}, \quad \alpha_3 := \frac{v + 1}{u + 1}, \quad \alpha_4 := \frac{v}{v + 1}
+\end{equation}
+all lie in $S$. Moreover, these four slopes satisfy
+\begin{equation}\label{eq:S-slope-eq}
+\alpha_1 \alpha_2 = \alpha_3 \alpha_4 = \alpha_1 + \alpha_3 - 1,
+\end{equation}
+and chamber compatibility $u, v > 0$ corresponds to $0 < \alpha_1, \alpha_4 < 1$.
+\end{theorem}
+
+\begin{proof}
+For each ratio, $1 + \alpha_i^2$ is a rational square if and only if the corresponding Pythagorean pair in the grid \eqref{eq:uv-grid} has rational hypotenuse. Specifically, $1 + \alpha_2^2 = (u^2 + v^2)/u^2$, so $\alpha_2 \in S \iff u^2 + v^2 \in \QQ^{\times 2}$. Similarly $\alpha_1 \in S \iff u^2 + (u+1)^2 \in \QQ^{\times 2}$, $\alpha_4 \in S \iff v^2 + (v+1)^2 \in \QQ^{\times 2}$, and $\alpha_3 \in S \iff (u+1)^2 + (v+1)^2 \in \QQ^{\times 2}$.
+
+The relation \eqref{eq:S-slope-eq} is direct:
+$$\alpha_1 \alpha_2 = \frac{u}{u+1} \cdot \frac{v}{u} = \frac{v}{u+1}, \qquad \alpha_3 \alpha_4 = \frac{v+1}{u+1} \cdot \frac{v}{v+1} = \frac{v}{u+1},$$
+$$\alpha_1 + \alpha_3 - 1 = \frac{u + (v+1) - (u+1)}{u+1} = \frac{v}{u+1}.$$
+Conversely, given $\alpha_i \in S$ with \eqref{eq:S-slope-eq} and $0 < \alpha_1, \alpha_4 < 1$, set $u = \alpha_1/(1 - \alpha_1) > 0$ and $v = \alpha_4/(1 - \alpha_4) > 0$. Then $\alpha_3 = (1 - \alpha_1)/(1 - \alpha_4) = (v+1)/(u+1)$ and $\alpha_2 = \alpha_3 \alpha_4/\alpha_1 = v/u$, recovering the grid.
+\end{proof}
+
+\begin{remark}[Connection to Love's framework]\label{rem:love}
+The set $S$ of rational Pythagorean slopes and the equation \eqref{eq:S-slope-eq} appear in Love's classification of rational distance configurations~\cite{Love2025}: in the notation of his Table~1, the system \eqref{eq:S-slope-eq} is precisely the entry labeled \emph{square four-distance problem}, and its solution status is marked \emph{Unknown}. Theorem~\ref{thm:S-slope} together with the reduction chain Theorems~\ref{thm:reduction}--\ref{thm:S-slope} thus identifies the residual open-locus squareclass obstruction for the four-corner problem with this entry of Love's table, providing an independent route from the original geometric problem to the $S$-slope formulation.
+\end{remark}
+
+% ================================================================
+\section{Local valuations on \texorpdfstring{$S$}{S} and the gap obstruction}\label{sec:gap}
+% ================================================================
+
+The $S$-slope normal form of \S\ref{sec:S-slope} admits sharp local-arithmetic constraints at the small primes $p = 2, 3$, and a global structural constraint on the gap variable $\Delta := v - u$ (assuming WLOG $u < v$ after possibly interchanging, since \eqref{eq:uv-grid} is symmetric in $u \leftrightarrow v$).
+
+\subsection{Valuations on \texorpdfstring{$S$}{S}}
+
+\begin{lemma}\label{lem:S-vp}
+Let $\theta \in S$. Then $\val_p(\theta) \neq 0$ for $p = 2$ and for $p = 3$.
+\end{lemma}
+
+\begin{proof}
+Write $\theta = \mu / \nu$ in lowest terms with $\mu, \nu \in \ZZ$, $\nu > 0$, $\gcd(\mu, \nu) = 1$. Then $\theta \in S$ means $\mu^2 + \nu^2 = \rho^2$ for some $\rho \in \ZZ_{> 0}$.
+
+For $p = 2$: if $\mu$ and $\nu$ are both odd, then $\mu^2 + \nu^2 \equiv 2 \pmod 4$, which is not a square mod $4$. So exactly one of $\mu, \nu$ is even, hence $\val_2(\theta) = \val_2(\mu) - \val_2(\nu) \neq 0$.
+
+For $p = 3$: if $3 \nmid \mu$ and $3 \nmid \nu$, then $\mu^2 + \nu^2 \equiv 1 + 1 = 2 \pmod 3$, which is not a square mod $3$. So exactly one of $\mu, \nu$ is divisible by $3$, hence $\val_3(\theta) \neq 0$.
+\end{proof}
+
+\subsection{Sign separation}
+
+\begin{lemma}[Sign separation]\label{lem:sign-sep}
+For any solution to the $S$-slope system \eqref{eq:S-slope-eq} with $\alpha_i \in S$ and $0 < \alpha_1, \alpha_4 < 1$,
+\begin{equation}\label{eq:sign-sep}
+\val_p(\alpha_1) \cdot \val_p(\alpha_4) < 0 \qquad \text{for } p = 2 \text{ and } p = 3.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $p \in \{2, 3\}$ and write $v_p$ for $\val_p$. By Lemma~\ref{lem:S-vp}, $v_p(\alpha_1) \neq 0$ and $v_p(\alpha_4) \neq 0$. We rule out the two same-sign possibilities by computing $v_p(\alpha_3)$ from \eqref{eq:S-slope-eq}, which gives $\alpha_3 = (1 - \alpha_1)/(1 - \alpha_4)$, and $v_p(\alpha_2) = v_p(\alpha_3 \alpha_4 / \alpha_1) = v_p(\alpha_3) + v_p(\alpha_4) - v_p(\alpha_1)$.
+
+\emph{Case $v_p(\alpha_1) > 0$ and $v_p(\alpha_4) > 0$.} Then $1 - \alpha_1$ and $1 - \alpha_4$ are both $p$-adic units, so $v_p(\alpha_3) = 0$. By Lemma~\ref{lem:S-vp} applied to $\alpha_3 \in S$, this is impossible.
+
+\emph{Case $v_p(\alpha_1) < 0$ and $v_p(\alpha_4) < 0$.} Then $v_p(1 - \alpha_1) = v_p(\alpha_1)$ and $v_p(1 - \alpha_4) = v_p(\alpha_4)$, so $v_p(\alpha_3) = v_p(\alpha_1) - v_p(\alpha_4)$. Then
+$$v_p(\alpha_2) = v_p(\alpha_3) + v_p(\alpha_4) - v_p(\alpha_1) = (v_p(\alpha_1) - v_p(\alpha_4)) + v_p(\alpha_4) - v_p(\alpha_1) = 0,$$
+contradicting Lemma~\ref{lem:S-vp} for $\alpha_2 \in S$.
+
+Hence $v_p(\alpha_1)$ and $v_p(\alpha_4)$ have opposite signs.
+\end{proof}
+
+\subsection{The split-support obstruction}
+
+\begin{theorem}[Split-support of the gap]\label{thm:split-support}
+For any solution to the $S$-slope system \eqref{eq:S-slope-eq} with $\alpha_i \in S$ and $0 < \alpha_1, \alpha_4 < 1$, set $u = \alpha_1/(1 - \alpha_1)$, $v = \alpha_4/(1 - \alpha_4)$, and (after possibly interchanging if $u > v$) $\Delta := v - u > 0$. Then
+\begin{equation}\label{eq:split-supp}
+\val_2(\Delta) = 0, \qquad \val_p(\Delta) = 0 \text{ for every odd prime } p \text{ with } \left(\tfrac{2}{p}\right) = -1.
+\end{equation}
+Equivalently, the lowest-terms numerator and denominator of $\Delta$ are products of odd primes $p \equiv 1$ or $7 \pmod 8$ (the odd split primes of $\QQ(\sqrt 2)$); the ramified prime $2$ is excluded by $\val_2(\Delta) = 0$.
+\end{theorem}
+
+\begin{proof}
+Let $p$ be either $p = 2$ (the ramified prime in $\QQ(\sqrt 2)$) or an odd prime inert in $\QQ(\sqrt 2)$, equivalently $\left(\tfrac{2}{p}\right) = -1$. We show $\val_p(\Delta) = 0$.
+
+\emph{Case $p$ odd with $\left(\tfrac{2}{p}\right) = -1$.}
+Suppose for contradiction $\val_p(\Delta) > 0$.
+
+\emph{Sub-case $\val_p(u) = 0$.} Then $\Delta/u$ has $\val_p > 0$, so $v/u = 1 + \Delta/u$ is a $p$-adic unit with $v/u \equiv 1 \pmod p$. Then $1 + (v/u)^2 \equiv 2 \pmod p$ as a $p$-adic unit. But $\alpha_2 = v/u \in S$ requires $1 + \alpha_2^2 \in \QQ_p^{\times 2}$, forcing $2 \in (\mathbb F_p)^{\times 2}$, contradicting $\left(\tfrac{2}{p}\right) = -1$.
+
+\emph{Sub-case $\val_p(u) < 0$.} Write $u = u_0 / p^k$ with $u_0$ a $p$-adic unit and $k = -\val_p(u) > 0$. Then $\val_p(\Delta/u) = \val_p(\Delta) + k > 0$, so $v/u = 1 + \Delta/u$ has $\val_p((v/u) - 1) > 0$, hence $v/u \equiv 1 \pmod p$ as a $p$-adic unit. The same conclusion as the previous sub-case follows.
+
+\emph{Sub-case $\val_p(u) > 0$.} Then $u + 1$ is a $p$-adic unit. We have $\val_p(v) > 0$ (from $v = u + \Delta$ with both $\val_p(u), \val_p(\Delta) > 0$), so $v + 1$ is also a $p$-adic unit. Hence $\alpha_3 = (v+1)/(u+1)$ is a $p$-adic unit with $\alpha_3 - 1 = \Delta/(u+1)$ having $\val_p = \val_p(\Delta) > 0$, so $\alpha_3 \equiv 1 \pmod p$. The same contradiction follows from $\alpha_3 \in S$.
+
+\emph{Case $p = 2$.}
+Suppose for contradiction $\val_2(\Delta) > 0$.
+
+\emph{Sub-case $\val_2(u) \leq 0$.} As above, $v/u$ is a $2$-adic unit with $v/u \equiv 1 \pmod 2$, so $(v/u)^2 \equiv 1 \pmod 8$ (squares of $2$-adic units $\equiv 1 \pmod 2$ are $\equiv 1 \pmod 8$), so $1 + (v/u)^2 \equiv 2 \pmod 8$. This has $\val_2 = 1$ (odd), so $1 + (v/u)^2 \notin \QQ_2^{\times 2}$, contradicting $\alpha_2 \in S$.
+
+\emph{Sub-case $\val_2(u) > 0$.} Symmetrically, $\alpha_3$ is a $2$-adic unit with $\alpha_3 \equiv 1 \pmod 2$, so $1 + \alpha_3^2 \equiv 2 \pmod 8$, again with $\val_2 = 1$. Contradicts $\alpha_3 \in S$.
+
+\emph{Negative valuation reduces to positive.} If $\val_p(\Delta) < 0$ for any prime $p$ under consideration ($p = 2$ or $p$ odd with $\left(\tfrac{2}{p}\right) = -1$), apply the involution $T: (u, v) \mapsto (u/\Delta, (u+1)/\Delta)$, which preserves the four-square grid \eqref{eq:uv-grid} (each squared expression becomes $1/\Delta^2$ times another grid expression, so squareclass is preserved) and sends $\Delta \mapsto 1/\Delta$. The new $\Delta' = 1/\Delta$ satisfies $\val_p(\Delta') > 0$, reducing to the cases above.
+\end{proof}
+
+\subsection{The self-dual gap is impossible}
+
+\begin{theorem}[Fermat exclusion of the self-dual fiber $\Delta = 1$]\label{thm:delta-1}
+The $S$-slope system \eqref{eq:S-slope-eq} with $\alpha_i \in S$, $0 < \alpha_1, \alpha_4 < 1$, and $\Delta = 1$ \textup{(}equivalently $v = u + 1$\textup{)} has no rational solution.
+\end{theorem}
+
+\begin{proof}
+With $v = u + 1$, the four-square grid \eqref{eq:uv-grid} reduces (counting redundancy) to two simultaneous conditions on $w := u + 1$:
+$$
+(w - 1)^2 + w^2 = 2 w^2 - 2 w + 1 = R^2 \quad \text{and} \quad w^2 + (w + 1)^2 = 2 w^2 + 2 w + 1 = T^2
+$$
+for some $R, T \in \QQ$. Multiplying:
+$$
+R^2 T^2 = (2 w^2 - 2 w + 1)(2 w^2 + 2 w + 1) = (2 w^2 + 1)^2 - (2 w)^2 = 4 w^4 + 1.
+$$
+That is, $(R T)^2 = (2 w^2)^2 + 1^2$, exhibiting a rational right triangle with legs $1$ and $2 w^2$ and hypotenuse $RT$. Its area is
+$$\frac{1}{2} \cdot 1 \cdot 2 w^2 = w^2,$$
+a non-zero rational square (since $u > 0$, hence $w = u + 1 > 1$). By Fermat's right-triangle theorem~\cite{Conrad}, no rational right triangle has rational-square area; equivalently, $1$ is not a congruent number. Contradiction.
+\end{proof}
+
+\subsection{Inert-unit locking}\label{sec:locking}
+
+The split-support theorem can be strengthened by a locking lemma in the $(M, \Delta)$ form. Set $M = u + v + 1$, so $u = (M - \Delta - 1)/2$ and $v = (M + \Delta - 1)/2$. The four-square grid \eqref{eq:uv-grid} becomes the system
+\begin{equation}\label{eq:M-Delta}
+(M - 1)^2 + \Delta^2 = 2 R^2, \quad (M + 1)^2 + \Delta^2 = 2 S^2, \quad (M - \Delta)^2 + 1 = 2 U^2, \quad (M + \Delta)^2 + 1 = 2 V^2,
+\end{equation}
+with chamber $M > \Delta + 1$ (equivalent to $u > 0$).
+
+\begin{proposition}[Inert-unit locking]\label{prop:locking}
+Let $(M, \Delta)$ satisfy \eqref{eq:M-Delta} in chamber $M > \Delta + 1, \Delta > 0$, and suppose $\val_p(\Delta) = 0$ for $p = 2$ and for every odd prime $p$ with $\left(\tfrac{2}{p}\right) = -1$ \textup{(}as in Theorem~\ref{thm:split-support}\textup{)}. Then for every such $p$,
+$$
+\val_p(M - 1) = \val_p(M + 1) = \val_p(M - \Delta) = \val_p(M + \Delta) = 0.
+$$
+\end{proposition}
+
+\begin{proof}
+Consider the equation $X^2 + D^2 = 2 Y^2$ in $\QQ$, with $\val_p(D) = 0$ (where $D$ is either $\Delta$ or $1$, both $p$-adic units in our cases). We claim $\val_p(X) = 0$ for every solution.
+
+\emph{Case $p$ odd, $\left(\tfrac{2}{p}\right) = -1$.}
+
+If $\val_p(X) > 0$, then $X^2 \equiv 0 \pmod p$, so $D^2 \equiv 2 Y^2 \pmod p$. Since $D$ is a $p$-adic unit, $Y$ must also be a $p$-adic unit (else the right side has $\val_p > 0$ while the left side is a unit), and reducing mod $p$ gives $(D/Y)^2 \equiv 2 \pmod p$, contradicting $\left(\tfrac{2}{p}\right) = -1$.
+
+If $\val_p(X) < 0$, set $k := -\val_p(X) > 0$. Comparing valuations in $X^2 + D^2 = 2 Y^2$: the left side has $\val_p = \val_p(X^2) = -2k$ (since $\val_p(D^2) = 0 > -2k$), so the right side $2 Y^2$ has $\val_p = -2k$, forcing $\val_p(Y) = -k$. Write $X = X_0/p^k$ and $Y = Y_0/p^k$ with $X_0, Y_0$ both $p$-adic units. Multiplying the equation by $p^{2k}$ yields
+$$
+X_0^2 + p^{2k} D^2 = 2 Y_0^2.
+$$
+Reducing mod $p$ (where $p^{2k} D^2 \equiv 0 \pmod p$ since $k \geq 1$) gives $X_0^2 \equiv 2 Y_0^2 \pmod p$, so $(X_0 / Y_0)^2 \equiv 2 \pmod p$, again contradicting $\left(\tfrac{2}{p}\right) = -1$.
+
+\emph{Case $p = 2$.}
+
+If $\val_2(X) > 0$, then $\val_2(X^2 + D^2) = \val_2(D^2) = 0$ (since $X^2$ has $\val_2 \geq 2$ and $D$ is odd, $D^2 \equiv 1 \pmod 8$). But $\val_2(2 Y^2) = 1 + 2 \val_2(Y)$ is odd, contradicting the even value (specifically zero) on the left.
+
+If $\val_2(X) < 0$, then $\val_2(X^2 + D^2) = \val_2(X^2) = 2 \val_2(X)$ is an even negative integer, while $\val_2(2 Y^2) = 1 + 2 \val_2(Y)$ is odd. Contradiction.
+
+In all cases, $\val_p(X) = 0$.
+
+Applying with $D = \Delta$ to $X = M - 1$ and $X = M + 1$ in the first two equations of \eqref{eq:M-Delta} gives $\val_p(M \pm 1) = 0$. Applying with $D = 1$ to $X = M - \Delta$ and $X = M + \Delta$ in the last two equations of \eqref{eq:M-Delta} gives $\val_p(M \pm \Delta) = 0$.
+\end{proof}
+
+% ================================================================
+\section{The Pell-chord normal form}\label{sec:pell-chord}
+% ================================================================
+
+Sections~\ref{sec:s-slope}--\ref{sec:gap} compress the residual obstruction to four positive rationals $\alpha_i \in S$ satisfying \eqref{eq:S-slope-eq}. We give one final reformulation that exposes a striking involutive symmetry on the residual problem.
+
+\subsection{The negative Pell conic}
+
+\begin{definition}\label{def:pell-conic}
+Let $\mathcal{C}$ denote the affine conic $X^2 + 1 = 2 Y^2$ over $\QQ$, and let
+\begin{equation}\label{eq:P-set}
+\mathcal{P} := \{X \in \QQ : X^2 + 1 \in 2 \QQ^{\times 2}\}
+\end{equation}
+denote the set of $X$-coordinates of $\mathcal{C}(\QQ)$.
+\end{definition}
+
+\begin{theorem}[Pell-chord normal form]\label{thm:pell-chord}
+A solution to the $S$-slope system \eqref{eq:S-slope-eq} with $\alpha_i \in S$ and $0 < \alpha_1, \alpha_4 < 1$ is equivalent to a pair of rational numbers $X, Y$ satisfying
+\begin{equation}\label{eq:pell-chord}
+X, Y \in \mathcal{P}, \qquad \frac{X + Y - 2}{Y - X} \in \mathcal{P}, \qquad \frac{X + Y + 2}{Y - X} \in \mathcal{P},
+\end{equation}
+together with the chamber condition $1 < X < Y$.
+\end{theorem}
+
+\begin{proof}
+Setting $X = M - \Delta$ and $Y = M + \Delta$ where $(M, \Delta)$ are the variables of \S\ref{sec:locking}, the last two equations of \eqref{eq:M-Delta} say $X, Y \in \mathcal{P}$. Dividing the first two equations by $\Delta^2$ and using $(M - 1)/\Delta = (X + Y - 2)/(Y - X)$ and $(M + 1)/\Delta = (X + Y + 2)/(Y - X)$ exhibits these two ratios as $X$-coordinates on $\mathcal{C}$. The chamber condition $M > \Delta + 1, \Delta > 0$ translates to $X > 1$ and $Y > X$. The reverse direction is identical.
+\end{proof}
+
+\subsection{The Pell-chord involution}
+
+Define the rational map
+\begin{equation}\label{eq:tau}
+\tau(X, Y) := \left( \frac{X + Y - 2}{Y - X}, \ \frac{X + Y + 2}{Y - X} \right).
+\end{equation}
+
+\begin{theorem}[Involution]\label{thm:tau-involution}
+The map $\tau$ is an involution on its domain of definition: $\tau \circ \tau = \mathrm{id}$. Moreover, for $(X, Y)$ corresponding to $(M, \Delta)$ as in Theorem~\ref{thm:pell-chord}, $\tau(X, Y)$ corresponds to $(M / \Delta, 1/\Delta)$.
+\end{theorem}
+
+\begin{proof}
+Set $X' = (X + Y - 2)/(Y - X)$, $Y' = (X + Y + 2)/(Y - X)$. Then
+$$Y' - X' = \frac{4}{Y - X}, \qquad X' + Y' = \frac{2(X + Y)}{Y - X}.$$
+Computing $\tau(X', Y')$:
+$$\frac{X' + Y' - 2}{Y' - X'} = \frac{\frac{2(X + Y)}{Y - X} - 2}{\frac{4}{Y - X}} = \frac{2(X + Y) - 2(Y - X)}{4} = X,$$
+$$\frac{X' + Y' + 2}{Y' - X'} = \frac{2(X + Y) + 2(Y - X)}{4} = Y.$$
+Hence $\tau \circ \tau = \mathrm{id}$. The $(M, \Delta)$ description is direct: with $X = M - \Delta$ and $Y = M + \Delta$, $X' + Y' = 2 M / \Delta$ and $Y' - X' = 2/\Delta$, so the new center is $M' = (X' + Y')/2 = M/\Delta$ and gap $\Delta' = (Y' - X')/2 = 1/\Delta$.
+\end{proof}
+
+\subsection{The fixed locus is excluded by Fermat's theorem}
+
+\begin{theorem}[Fixed locus]\label{thm:fixed-locus}
+The fixed locus of $\tau$ on the chamber $\{(X, Y) : 1 < X < Y\}$ is exactly $\{Y - X = 2\}$, equivalently $\Delta = 1$. By Theorem~\ref{thm:delta-1}, no rational point of this fixed locus satisfies the $\mathcal{P}$-conditions of \eqref{eq:pell-chord}.
+\end{theorem}
+
+\begin{proof}
+$\tau(X, Y) = (X, Y)$ requires $Y' = Y$ and $X' = X$, hence $Y' - X' = Y - X$. Combined with $Y' - X' = 4/(Y - X)$ from the proof of Theorem~\ref{thm:tau-involution}, this gives $(Y - X)^2 = 4$, so in chamber $Y > X$, $Y - X = 2$. The corresponding $\Delta = (Y - X)/2 = 1$ is excluded by Theorem~\ref{thm:delta-1}.
+\end{proof}
+
+\subsection{Why elementary tools do not close the proof}
+
+The structure assembled in Sections~\ref{sec:s-slope}--\ref{sec:pell-chord} exhibits three structural obstacles to closing the four-corner problem in this normal form by the elementary methods considered here.
+
+\subsubsection*{Obstruction 1: descent does not arise because $\tau$ is an involution}
+
+A descent argument would seek a height function $h$ on the solution space with $h(\tau(X, Y)) < h(X, Y)$ strictly for every non-fixed solution, yielding an infinite descent that terminates at the (excluded) fixed locus. But no such global strict-descent height can exist for $\tau$: applying $\tau$ twice and using $\tau \circ \tau = \mathrm{id}$ (Theorem~\ref{thm:tau-involution}) would give $h(z) = h(\tau(\tau(z))) < h(\tau(z)) < h(z)$, a contradiction. Thus, no descent argument of this form closes the problem via $\tau$ alone.
+
+\subsubsection*{Obstruction 2: naive primitive-divisor arguments do not produce inert primes}
+
+\begin{proposition}[Pell coordinates are split-supported]\label{prop:P-split}
+Every $X \in \mathcal{P}$ has $\val_2(X) = 0$, and $\val_p(X) = 0$ for every odd prime $p$ with $\left(\tfrac{2}{p}\right) = -1$. Consequently, the lowest-terms numerator and denominator of any $X \in \mathcal{P}$ are products of odd primes $p \equiv 1, 7 \pmod 8$ \textup{(}the odd split primes of $\QQ(\sqrt 2)$\textup{)}; the ramified prime $2$ is excluded.
+\end{proposition}
+
+\begin{proof}
+Apply the proof of Proposition~\ref{prop:locking} with $D = 1$ (and $X = $ the given Pell coordinate, $Y$ the corresponding right-hand-side root).
+\end{proof}
+
+Primitive-divisor theorems such as Bilu--Hanrot--Voutier for Lucas/Lehmer sequences~\cite{BHV2001} or the elliptic Zsigmondy theorem of Silverman (as recalled and refined by Everest--McLaren--Ward~\cite{EMW2006}) guarantee the appearance of new prime divisors in suitable divisibility sequences, but they do not by themselves provide control over the splitting class of those primes in $\QQ(\sqrt 2)$. By Proposition~\ref{prop:P-split}, each individual coordinate of \eqref{eq:pell-chord} is automatically free of inert primes; the only place an inert prime could appear is the chord denominator $Y - X = 2 \Delta$. Producing an inert prime in $\Delta$ is precisely the negation of Theorem~\ref{thm:split-support}, so a primitive-divisor argument applied to individual coordinates reduces to the original problem rather than closing it.
+
+\subsubsection*{Obstruction 3: the residual problem is a family of curves of arithmetic genus five}
+
+Fix $X_0 \in \mathcal{P}$ with $X_0 > 1$. The set of $Y \in \QQ$ for which $(X_0, Y)$ satisfies \eqref{eq:pell-chord} is cut out by three quadrics: introducing auxiliary square-root variables and homogenizing, one obtains three quadratic equations in $\mathbb{P}^4$ defining a projective curve $C_{X_0}$. Generically (i.e.\ when $C_{X_0}$ is a smooth complete intersection), it has degree $8$ and arithmetic genus $5$ by adjunction:
+$$
+p_a(C_{X_0}) = 1 + \tfrac{1}{2}\, d_1 d_2 d_3 \, (d_1 + d_2 + d_3 - n - 1) = 1 + \tfrac{1}{2} \cdot 8 \cdot (6 - 5) = 5,
+$$
+with $d_i = 2$ and $n = 4$ (cf.\ \cite[Ch.~II, Exercise~8.4]{Hartshorne}); moreover the embedding is by the canonical bundle $\omega_{C_{X_0}} = \mathcal{O}_{C_{X_0}}(1)$. We do not establish smoothness for every $X_0$, so the geometric genus of $C_{X_0}$ may drop at special values of $X_0$; nonetheless, the residual obstruction is structurally a higher-genus rational-points problem rather than an elementary congruence.
+
+The residual obstruction is therefore equivalent to: \emph{for every $X_0 \in \mathcal{P}$ with $X_0 > 1$, the curve $C_{X_0}(\QQ)$ contains no chamber-compatible point off the fixed locus $Y - X_0 = 2$.} We call this remaining obstruction the \emph{non-fixed Pell-chord genus-five obstruction}.
+
+\begin{remark}[The status of the residual]\label{rem:final-status}
+The genus-five obstruction is structurally a problem in arithmetic geometry of higher-genus curves rather than an elementary congruence; the three observations above suggest why the elementary methods considered here do not close the problem. This is consistent with the broader conjectural picture for higher-rank rational distance problems, where four-distance configurations correspond to rational points on surfaces (or covers thereof) of general type, conjectured to be non-Zariski-dense but for which current methods do not directly establish non-density~\cite{CTZ2025}.
+
+A natural next attack is to study the involution $\tau$ on the total Pell-chord correspondence in $\mathbb{P}^1 \times \mathbb{P}^1$ and exploit any descent or quotient structure it induces there. Note that $\tau$ does \emph{not} preserve the vertical slice $C_{X_0}$ (the first coordinate of $\tau(X_0, Y)$ depends on $Y$ in general), so it does not directly induce an involution on $C_{X_0}$ or its Jacobian; for fixed $X_0$, one would instead apply explicit Mordell--Weil sieve or Chabauty methods to $C_{X_0}$. We do not pursue these here.
+\end{remark}
+
+% ================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Berry1990}
+T.\,G.~Berry,
+Points at rational distance from the corners of a unit square,
+\emph{Ann.\ Scuola Norm.\ Sup.\ Pisa Cl.\ Sci.}\ (4) \textbf{17} (1990), 505--529.
+
+\bibitem{BremnerUlas2016}
+A.~Bremner and M.~Ulas,
+Points at rational distances from the vertices of certain geometric objects,
+\emph{J.\ Number Theory}\ \textbf{158} (2016), 104--133. \href{https://doi.org/10.1016/j.jnt.2015.06.011}{doi:10.1016/j.jnt.2015.06.011}. Preprint: arXiv:1502.07312.
+
+\bibitem{CTZ2025}
+P.~Corvaja, A.~Turchet, and U.~Zannier,
+Rational distances from given rational points in the plane,
+\emph{Geom.\ Dedicata}\ \textbf{219} (2025), Article 59. \href{https://doi.org/10.1007/s10711-025-01019-0}{doi:10.1007/s10711-025-01019-0}.
+
+\bibitem{Guy1994}
+R.\,K.~Guy,
+\emph{Unsolved Problems in Number Theory}, 2nd ed.,
+Springer, 1994. Problem D19.
+
+\bibitem{Ieno2021}
+Y.~Ieno,
+Other special cases of a square problem,
+preprint, 2021. arXiv:2111.02888.
+
+\bibitem{McCloskey2020}
+W.~McCloskey,
+A congruence condition for the four-distance problem,
+preprint, 2020. arXiv:1904.12097.
+
+\bibitem{YangJi2021}
+Y.~Ji,
+Several special cases of a square problem,
+preprint, 2021. arXiv:2105.05250.
+
+\bibitem{ZenodoCode}
+Y.~Si,
+Source code and verification scripts for ``Mixed Parity, Diagonal Denominator, and the Pell-Chord Genus-Five Obstruction for the Four-Corner Rational Distance Problem'',
+Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.20009314}{doi:10.5281/zenodo.20009314}.
+
+\bibitem{Love2025}
+J.~Love,
+Rational configuration problems and a family of curves,
+\emph{J.\ Number Theory}\ \textbf{269} (2025), 370--396. \href{https://doi.org/10.1016/j.jnt.2024.09.008}{doi:10.1016/j.jnt.2024.09.008}. Preprint: arXiv:2310.02534.
+
+\bibitem{BHV2001}
+Y.~Bilu, G.~Hanrot, P.\,M.~Voutier,
+Existence of primitive divisors of Lucas and Lehmer numbers,
+\emph{J.\ Reine Angew.\ Math.}\ \textbf{539} (2001), 75--122. \href{https://doi.org/10.1515/crll.2001.080}{doi:10.1515/crll.2001.080}.
+
+\bibitem{EMW2006}
+G.~Everest, G.~McLaren, T.~Ward,
+Primitive divisors of elliptic divisibility sequences,
+\emph{J.\ Number Theory}\ \textbf{118} (2006), 71--89. \href{https://doi.org/10.1016/j.jnt.2005.08.002}{doi:10.1016/j.jnt.2005.08.002}.
+
+\bibitem{Conrad}
+K.~Conrad,
+The congruent number problem,
+expository note. Available at \url{https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf}.
+
+\bibitem{Hartshorne}
+R.~Hartshorne,
+\emph{Algebraic Geometry},
+Graduate Texts in Mathematics 52, Springer-Verlag, New York, 1977.
+
+\end{thebibliography}
+
+\end{document}
