@@ -1,15 +1,26 @@
-# Mixed Parity, Diagonal Denominator, and the Pell-Chord Genus-Five Obstruction for the Four-Corner Rational Distance Problem
+# Four-Corner Rational Distance Problem (Guy D19)
 
-A research paper proving unconditional necessary conditions on any interior unit-square point at simultaneously rational distance from the four vertices (Guy~D19, attributed to Pillai), and compressing the residual squareclass system to its final reformulation: a non-fixed Pell-chord involution problem on a family of arithmetic-genus-five curves.
+Two papers on the unit-square four-corner rational distance problem.
+
+## Paper I: Mixed Parity, Diagonal Denominator, and the Pell-Chord Genus-Five Obstruction
+
+Unconditional necessary conditions and a reduction of the residual obstruction to a non-fixed Pell-chord involution on a family of arithmetic-genus-five curves. Submitted to *Journal of Number Theory*.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20009314.svg)](https://doi.org/10.5281/zenodo.20009314)
+
+## Paper II: Elliptic Decomposition of the Pell-Chord Genus-Five Obstruction
+
+Structural follow-up: decomposes the residual genus-five curve into full-2-torsion elliptic pieces via 2-isogeny and Kani-Rosen Jacobian factorization; reduces the four-corner problem to a two-variable Pythagorean-slope exclusion.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20028870.svg)](https://doi.org/10.5281/zenodo.20028870)
 
 ## Files
 
 ```
-paper_clean/
-  main.tex   -- LaTeX source (amsart)
-  main.pdf   -- Compiled PDF (19 pages)
-  README.md  -- this file
-  code/      -- machine-verification scripts (Python+SymPy)
+main.tex     -- Paper I LaTeX source (amsart)
+main.pdf     -- Paper I compiled PDF (19 pages)
+paper2.pdf   -- Paper II compiled PDF (9 pages)
+code/        -- machine-verification scripts (Python+SymPy)
 ```
 
 ## Compile
@@ -93,4 +104,8 @@ See [LICENSE](LICENSE) for the summary.
 Yuan Si. "Mixed Parity, Diagonal Denominator, and the Pell-Chord Genus-Five
 Obstruction for the Four-Corner Rational Distance Problem." 2026.
 https://doi.org/10.5281/zenodo.20009314
+
+Yuan Si. "Elliptic Decomposition of the Pell-Chord Genus-Five Obstruction
+for the Four-Corner Rational Distance Problem." 2026.
+https://doi.org/10.5281/zenodo.20028870
 ```
